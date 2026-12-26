@@ -25,14 +25,15 @@ pip install esptool
 | AI-Thinker ESP32-CAM camera companion | `scannerdeck-cam-aithinker.bin` | `esp32` |
 | Freenove ESP32-S3-CAM camera companion | `scannerdeck-cam-freenove-esp32s3.bin` | `esp32s3` |
 
-Find the serial port (`/dev/ttyACM0` or `/dev/ttyUSB0` on Linux, `COM5` on Windows), then erase and write the image for your board. Replace `<firmware>.bin` with the file for your board and `<chip>` with `esp32s3` (ESP32-S3 boards) or `esp32` (AI-Thinker ESP32-CAM, CYD):
+The `.bin` files in `firmware/` are **application images**. Flash them at offset `0x10000`. They do not include the bootloader, partition table, or `boot_app0`.
+
+Fresh or erased boards should be flashed once with the [Web Flasher](https://scannerdeck.com/radar/flasher), which writes the bootloader, partition table, and `boot_app0` automatically. After that, use esptool to write app-only `.bin` updates at `0x10000`.
+
+Find the serial port (`/dev/ttyACM0` or `/dev/ttyUSB0` on Linux, `COM5` on Windows), then write the image for your board. Replace `<firmware>.bin` with the file for your board and `<chip>` with `esp32s3` (ESP32-S3 boards) or `esp32` (AI-Thinker ESP32-CAM, CYD):
 
 ```bash
-esptool --chip <chip> --port <port> erase-flash
-esptool --chip <chip> --port <port> --baud 921600 write-flash 0x0 firmware/<firmware>.bin
+esptool --chip <chip> --port <port> --baud 921600 write-flash 0x10000 firmware/<firmware>.bin
 ```
-
-The `.bin` files in `firmware/` are full images written at offset `0x0`.
 
 Verify checksums:
 
