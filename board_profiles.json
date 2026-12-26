@@ -1,0 +1,1012 @@
+{
+  "generated": "2026-12-26 America/Chicago",
+  "pin_note": "GPIO numbers. GPS rx = ESP32 RX (GPS TX -> ESP32). null = not present.",
+  "display_type": {
+    "nvs_key": "disp_type",
+    "api": "GET/POST /api/config",
+    "default": "auto",
+    "options": [
+      "auto",
+      "none",
+      "ssd1306_128x64",
+      "sh1106_128x64",
+      "ssd1306_128x32",
+      "tft_st7789_320x240",
+      "tft_ili9341_320x240",
+      "tft_rgb_800x480"
+    ],
+    "note": "auto picks the board's built-in screen: OLED on Heltec/T-Beam/T3-S3, the built-in touchscreen on lilygo_tdeck / cyd_2432s028 / waveshare_s3_touch43. Any tft_* name selects the board's built-in touchscreen."
+  },
+  "gps": {
+    "api": "GET/POST /api/gps",
+    "nvs_default_enabled": true,
+    "lora_packet": "MSG_GPS (7), 28 bytes, sent every 30s while fixed"
+  },
+  "boards": [
+    {
+      "id": "heltec_v4",
+      "display_name": "Heltec WiFi LoRa 32 V4-R2",
+      "pio_envs": [
+        "radar_unified"
+      ],
+      "build_flag": "(default)",
+      "chip": "ESP32-S3R2",
+      "lora": "SX1262 + FEM (GC1109 V4.2 / KCT8103L V4.3)",
+      "has_lora": true,
+      "oled": "SSD1315/SSD1306 128x64 I2C (built-in)",
+      "has_oled": true,
+      "default_display": "ssd1306_128x64",
+      "gps": {
+        "builtin": false,
+        "uart": "UART2 optional external",
+        "rx": 41,
+        "tx": 42,
+        "pps": null,
+        "en": null,
+        "baud": 9600,
+        "note": "Shares UART2 pins with the optional 2nd radar sensor"
+      },
+      "pins": {
+        "lora": {
+          "nss": 8,
+          "sck": 9,
+          "mosi": 10,
+          "miso": 11,
+          "rst": 12,
+          "busy": 13,
+          "dio1": 14
+        },
+        "oled": {
+          "sda": 17,
+          "scl": 18,
+          "rst": 21
+        },
+        "vext": 36,
+        "vext_active": "LOW",
+        "radar_uart1": {
+          "rx": 47,
+          "tx": 48
+        },
+        "radar_uart2": {
+          "rx": 41,
+          "tx": 42
+        },
+        "pir": 40,
+        "aux": [
+          4,
+          6,
+          15,
+          16
+        ],
+        "out": [
+          38,
+          39,
+          33,
+          45
+        ],
+        "battery": {
+          "adc": 1,
+          "ctrl": 37,
+          "ctrl_enable_level": "HIGH",
+          "multiplier": 4.9
+        },
+        "prg_button": 0,
+        "status_led": 35,
+        "fem": {
+          "vfem": 7,
+          "en": 2,
+          "cps_v42": 46,
+          "ctx_v43": 5
+        }
+      },
+      "bin": "scannerdeck-radar-v4-multiboard-20261226-005559-radar_unified.bin",
+      "display_type_options": [
+        "auto",
+        "none",
+        "ssd1306_128x64",
+        "sh1106_128x64",
+        "ssd1306_128x32",
+        "tft_st7789_320x240",
+        "tft_ili9341_320x240",
+        "tft_rgb_800x480"
+      ],
+      "display_type_default": "auto",
+      "camera_companion_support": true
+    },
+    {
+      "id": "heltec_v3",
+      "display_name": "Heltec WiFi LoRa 32 V3",
+      "pio_envs": [
+        "heltec_v3"
+      ],
+      "build_flag": "-DBOARD_HELTEC_V3=1",
+      "chip": "ESP32-S3",
+      "lora": "SX1262",
+      "has_lora": true,
+      "oled": "SSD1306 128x64 I2C (built-in)",
+      "has_oled": true,
+      "default_display": "ssd1306_128x64",
+      "gps": {
+        "builtin": false,
+        "uart": "UART2 optional external",
+        "rx": 41,
+        "tx": 42,
+        "pps": null,
+        "en": null,
+        "baud": 9600,
+        "note": "Shares UART2 pins with the optional 2nd radar sensor"
+      },
+      "pins": {
+        "lora": {
+          "nss": 8,
+          "sck": 9,
+          "mosi": 10,
+          "miso": 11,
+          "rst": 12,
+          "busy": 13,
+          "dio1": 14
+        },
+        "oled": {
+          "sda": 17,
+          "scl": 18,
+          "rst": 21
+        },
+        "vext": 36,
+        "vext_active": "LOW",
+        "radar_uart1": {
+          "rx": 47,
+          "tx": 48
+        },
+        "radar_uart2": {
+          "rx": 41,
+          "tx": 42
+        },
+        "pir": 40,
+        "aux": [
+          4,
+          6,
+          15,
+          16
+        ],
+        "out": [
+          38,
+          39,
+          33,
+          45
+        ],
+        "battery": {
+          "adc": 1,
+          "ctrl": 37,
+          "ctrl_enable_level": "LOW",
+          "multiplier": 4.9
+        },
+        "prg_button": 0,
+        "status_led": 35
+      },
+      "bin": "scannerdeck-radar-v4-multiboard-20261226-005559-heltec_v3.bin",
+      "display_type_options": [
+        "auto",
+        "none",
+        "ssd1306_128x64",
+        "sh1106_128x64",
+        "ssd1306_128x32",
+        "tft_st7789_320x240",
+        "tft_ili9341_320x240",
+        "tft_rgb_800x480"
+      ],
+      "display_type_default": "auto",
+      "camera_companion_support": true
+    },
+    {
+      "id": "lilygo_tbeam_supreme",
+      "display_name": "LilyGO T-Beam Supreme (ESP32-S3)",
+      "pio_envs": [
+        "lilygo_tbeam_supreme"
+      ],
+      "build_flag": "-DBOARD_LILYGO_TBEAM_SUPREME=1",
+      "chip": "ESP32-S3",
+      "lora": "SX1262",
+      "has_lora": true,
+      "oled": "SH1106 128x64 I2C (built-in)",
+      "has_oled": true,
+      "default_display": "sh1106_128x64",
+      "gps": {
+        "builtin": true,
+        "uart": "UART2 built-in L76K",
+        "rx": 9,
+        "tx": 8,
+        "pps": 6,
+        "en": 7,
+        "baud": 9600,
+        "note": "GPS powered by AXP2101 ALDO4"
+      },
+      "pins": {
+        "lora": {
+          "nss": 10,
+          "sck": 12,
+          "mosi": 11,
+          "miso": 13,
+          "rst": 5,
+          "busy": 4,
+          "dio1": 1
+        },
+        "oled": {
+          "sda": 17,
+          "scl": 18,
+          "rst": null
+        },
+        "vext": null,
+        "radar_uart1": {
+          "rx": 15,
+          "tx": 16
+        },
+        "radar_uart2": null,
+        "pir": 3,
+        "aux": [
+          48,
+          null,
+          null,
+          null
+        ],
+        "out": [
+          38,
+          39,
+          21,
+          2
+        ],
+        "battery": {
+          "adc": null,
+          "ctrl": null,
+          "note": "Battery via AXP2101 PMU; not read in this build"
+        },
+        "prg_button": 0,
+        "status_led": null,
+        "pmu": {
+          "chip": "AXP2101",
+          "sda": 42,
+          "scl": 41,
+          "irq": 40
+        }
+      },
+      "bin": "scannerdeck-radar-v4-multiboard-20261226-005559-lilygo_tbeam_supreme.bin",
+      "display_type_options": [
+        "auto",
+        "none",
+        "ssd1306_128x64",
+        "sh1106_128x64",
+        "ssd1306_128x32",
+        "tft_st7789_320x240",
+        "tft_ili9341_320x240",
+        "tft_rgb_800x480"
+      ],
+      "display_type_default": "auto",
+      "camera_companion_support": true
+    },
+    {
+      "id": "lilygo_t3s3",
+      "display_name": "LilyGO T3-S3",
+      "pio_envs": [
+        "lilygo_t3s3"
+      ],
+      "build_flag": "-DBOARD_LILYGO_T3S3=1",
+      "chip": "ESP32-S3",
+      "lora": "SX1262",
+      "has_lora": true,
+      "oled": "SSD1306 128x64 I2C (built-in)",
+      "has_oled": true,
+      "default_display": "ssd1306_128x64",
+      "gps": {
+        "builtin": false,
+        "uart": "UART2 optional external",
+        "rx": 43,
+        "tx": 44,
+        "pps": null,
+        "en": null,
+        "baud": 9600
+      },
+      "pins": {
+        "lora": {
+          "nss": 7,
+          "sck": 5,
+          "mosi": 6,
+          "miso": 3,
+          "rst": 8,
+          "busy": 34,
+          "dio1": 33
+        },
+        "oled": {
+          "sda": 18,
+          "scl": 17,
+          "rst": null
+        },
+        "vext": null,
+        "radar_uart1": {
+          "rx": 47,
+          "tx": 48
+        },
+        "radar_uart2": null,
+        "pir": 16,
+        "aux": [
+          15,
+          39,
+          40,
+          46
+        ],
+        "out": [
+          38,
+          45,
+          12,
+          10
+        ],
+        "battery": {
+          "adc": 1,
+          "ctrl": null,
+          "multiplier": 2.0
+        },
+        "prg_button": 0,
+        "status_led": 37
+      },
+      "flash": "4MB, huge_app partition",
+      "bin": "scannerdeck-radar-v4-multiboard-20261226-005559-lilygo_t3s3.bin",
+      "display_type_options": [
+        "auto",
+        "none",
+        "ssd1306_128x64",
+        "sh1106_128x64",
+        "ssd1306_128x32",
+        "tft_st7789_320x240",
+        "tft_ili9341_320x240",
+        "tft_rgb_800x480"
+      ],
+      "display_type_default": "auto",
+      "camera_companion_support": true
+    },
+    {
+      "id": "xiao_esp32s3_lora",
+      "display_name": "Seeed XIAO ESP32-S3 + Wio-SX1262",
+      "pio_envs": [
+        "xiao_esp32s3_lora"
+      ],
+      "build_flag": "-DBOARD_XIAO_ESP32S3_LORA=1",
+      "chip": "ESP32-S3",
+      "lora": "Wio-SX1262",
+      "has_lora": true,
+      "oled": null,
+      "has_oled": false,
+      "default_display": "none (auto probes external 0x3C/0x3D)",
+      "gps": {
+        "builtin": false,
+        "uart": "UART2 optional external",
+        "rx": 1,
+        "tx": 2,
+        "pps": null,
+        "en": null,
+        "baud": 9600,
+        "note": "D0/D1"
+      },
+      "pins": {
+        "lora": {
+          "nss": 41,
+          "sck": 7,
+          "mosi": 9,
+          "miso": 8,
+          "rst": 42,
+          "busy": 40,
+          "dio1": 39,
+          "rxen": 38
+        },
+        "oled_external": {
+          "sda": 5,
+          "scl": 6,
+          "rst": null
+        },
+        "vext": null,
+        "radar_uart1": {
+          "rx": 44,
+          "tx": 43
+        },
+        "radar_uart2": null,
+        "pir": null,
+        "aux": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "out": [
+          3,
+          4,
+          null,
+          null
+        ],
+        "battery": {
+          "adc": null,
+          "ctrl": null
+        },
+        "prg_button": 0,
+        "status_led": 21
+      },
+      "bin": "scannerdeck-radar-v4-multiboard-20261226-005559-xiao_esp32s3_lora.bin",
+      "display_type_options": [
+        "auto",
+        "none",
+        "ssd1306_128x64",
+        "sh1106_128x64",
+        "ssd1306_128x32",
+        "tft_st7789_320x240",
+        "tft_ili9341_320x240",
+        "tft_rgb_800x480"
+      ],
+      "display_type_default": "auto",
+      "camera_companion_support": true
+    },
+    {
+      "id": "generic_esp32s3",
+      "display_name": "Generic ESP32-S3 DevKit",
+      "pio_envs": [
+        "generic_esp32s3"
+      ],
+      "build_flag": "-DBOARD_GENERIC_ESP32S3=1 -DHAS_LORA=0",
+      "chip": "ESP32-S3",
+      "lora": "none by default (optional external SX1262 with -DHAS_LORA=1)",
+      "has_lora": false,
+      "oled": null,
+      "has_oled": false,
+      "default_display": "none (auto probes external 0x3C/0x3D)",
+      "gps": {
+        "builtin": false,
+        "uart": "UART2 optional external",
+        "rx": 6,
+        "tx": 7,
+        "pps": null,
+        "en": null,
+        "baud": 9600
+      },
+      "pins": {
+        "lora_optional_external": {
+          "nss": 10,
+          "sck": 12,
+          "mosi": 11,
+          "miso": 13,
+          "rst": 14,
+          "busy": 9,
+          "dio1": 8
+        },
+        "oled_external": {
+          "sda": 4,
+          "scl": 5,
+          "rst": null
+        },
+        "vext": null,
+        "radar_uart1": {
+          "rx": 18,
+          "tx": 17
+        },
+        "radar_uart2": null,
+        "pir": 15,
+        "aux": [
+          16,
+          21,
+          47,
+          48
+        ],
+        "out": [
+          38,
+          39,
+          40,
+          41
+        ],
+        "battery": {
+          "adc": null,
+          "ctrl": null
+        },
+        "prg_button": 0,
+        "status_led": 2
+      },
+      "mode": "Wi-Fi/BLE hub or sensor node",
+      "bin": "scannerdeck-radar-v4-multiboard-20261226-005559-generic_esp32s3.bin",
+      "display_type_options": [
+        "auto",
+        "none",
+        "ssd1306_128x64",
+        "sh1106_128x64",
+        "ssd1306_128x32",
+        "tft_st7789_320x240",
+        "tft_ili9341_320x240",
+        "tft_rgb_800x480"
+      ],
+      "display_type_default": "auto",
+      "camera_companion_support": true
+    },
+    {
+      "id": "lilygo_tdeck",
+      "display_name": "LilyGO T-Deck / T-Deck Plus",
+      "pio_envs": [
+        "lilygo_tdeck"
+      ],
+      "build_flag": "-DBOARD_LILYGO_TDECK=1",
+      "chip": "ESP32-S3 (16 MB flash, 8 MB PSRAM)",
+      "lora": "SX1262 (built-in)",
+      "has_lora": true,
+      "oled": null,
+      "has_oled": false,
+      "touchscreen": true,
+      "display": "ST7789 320x240 SPI TFT (built-in)",
+      "touch": "GT911 capacitive (built-in)",
+      "default_display": "tft_st7789_320x240",
+      "gps": {
+        "builtin": false,
+        "uart": "UART2 (T-Deck Plus built-in GPS or optional external)",
+        "rx": 44,
+        "tx": 43,
+        "pps": null,
+        "en": null,
+        "baud": 9600
+      },
+      "pins": {
+        "lora": {
+          "nss": 9,
+          "sck": 40,
+          "mosi": 41,
+          "miso": 38,
+          "rst": 17,
+          "busy": 13,
+          "dio1": 45
+        },
+        "display": {
+          "controller": "ST7789",
+          "cs": 12,
+          "dc": 11,
+          "backlight": 42,
+          "power_on": 10,
+          "rst": null,
+          "shared_spi": {
+            "sck": 40,
+            "mosi": 41,
+            "miso": 38
+          },
+          "sd_cs": 39
+        },
+        "touch": {
+          "controller": "GT911",
+          "sda": 18,
+          "scl": 8,
+          "int": 16,
+          "rst": null
+        },
+        "keyboard_int": 46,
+        "radar_uart1": {
+          "rx": 3,
+          "tx": 1,
+          "note": "expansion header G02 / G04"
+        },
+        "radar_uart2": null,
+        "pir": null,
+        "aux": [
+          2,
+          15,
+          null,
+          null
+        ],
+        "out": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "battery": {
+          "adc": 4,
+          "ctrl": null,
+          "multiplier": 2.0
+        },
+        "prg_button": 0,
+        "status_led": null
+      },
+      "mode": "LoRa node / relay / hub with standalone touch dashboard",
+      "bin": "scannerdeck-radar-v4-touchui-20261226-020048-lilygo_tdeck.bin",
+      "display_type_options": [
+        "auto",
+        "none",
+        "ssd1306_128x64",
+        "sh1106_128x64",
+        "ssd1306_128x32",
+        "tft_st7789_320x240",
+        "tft_ili9341_320x240",
+        "tft_rgb_800x480"
+      ],
+      "display_type_default": "auto",
+      "camera_companion_support": true
+    },
+    {
+      "id": "cyd_2432s028",
+      "display_name": "ESP32-2432S028 Cheap Yellow Display (CYD)",
+      "pio_envs": [
+        "cyd_2432s028"
+      ],
+      "build_flag": "-DBOARD_CYD_2432S028=1 -DHAS_LORA=0",
+      "chip": "ESP32 (4 MB flash, huge_app partition)",
+      "lora": "none by default (optional external SX1262 with -DHAS_LORA=1 on microSD SPI pins)",
+      "has_lora": false,
+      "oled": null,
+      "has_oled": false,
+      "touchscreen": true,
+      "display": "ILI9341 240x320 SPI TFT, used landscape 320x240 (built-in)",
+      "touch": "XPT2046 resistive (built-in)",
+      "default_display": "tft_ili9341_320x240",
+      "gps": {
+        "builtin": false,
+        "uart": "UART2 optional external",
+        "rx": 35,
+        "tx": 22,
+        "pps": null,
+        "en": null,
+        "baud": 9600,
+        "note": "GPIO22 is shared with radar TX: external GPS or radar sensor"
+      },
+      "pins": {
+        "lora_optional_external": {
+          "nss": 5,
+          "sck": 18,
+          "mosi": 23,
+          "miso": 19,
+          "rst": 27,
+          "busy": 26,
+          "dio1": 35,
+          "note": "microSD pins; RST 27 conflicts with radar RX, DIO1 35 conflicts with GPS RX"
+        },
+        "display": {
+          "controller": "ILI9341",
+          "bus": "HSPI",
+          "cs": 15,
+          "dc": 2,
+          "sck": 14,
+          "mosi": 13,
+          "miso": 12,
+          "backlight": 21,
+          "rst": null
+        },
+        "touch": {
+          "controller": "XPT2046",
+          "cs": 33,
+          "irq": 36,
+          "clk": 25,
+          "mosi": 32,
+          "miso": 39
+        },
+        "radar_uart1": {
+          "rx": 27,
+          "tx": 22
+        },
+        "radar_uart2": null,
+        "pir": null,
+        "aux": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "out": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "battery": {
+          "adc": null,
+          "ctrl": null
+        },
+        "prg_button": 0,
+        "status_led": null
+      },
+      "mode": "Wi-Fi/BLE Hub Console with standalone touch dashboard",
+      "bin": "scannerdeck-radar-v4-touchui-20261226-020048-cyd_2432s028.bin",
+      "display_type_options": [
+        "auto",
+        "none",
+        "ssd1306_128x64",
+        "sh1106_128x64",
+        "ssd1306_128x32",
+        "tft_st7789_320x240",
+        "tft_ili9341_320x240",
+        "tft_rgb_800x480"
+      ],
+      "display_type_default": "auto",
+      "camera_companion_support": true
+    },
+    {
+      "id": "waveshare_s3_touch43",
+      "display_name": "Waveshare ESP32-S3 Touch LCD 4.3\"",
+      "pio_envs": [
+        "waveshare_s3_touch43"
+      ],
+      "build_flag": "-DBOARD_WAVESHARE_S3_TOUCH43=1 -DHAS_LORA=0",
+      "chip": "ESP32-S3 (16 MB flash, 8 MB PSRAM)",
+      "lora": "none by default (optional external SX1262 with -DHAS_LORA=1 on microSD SPI pins)",
+      "has_lora": false,
+      "oled": null,
+      "has_oled": false,
+      "touchscreen": true,
+      "display": "ST7262 RGB 800x480 (built-in)",
+      "touch": "GT911 capacitive (built-in)",
+      "default_display": "tft_rgb_800x480",
+      "gps": {
+        "builtin": false,
+        "uart": "UART2 optional external",
+        "rx": 15,
+        "tx": 16,
+        "pps": null,
+        "en": null,
+        "baud": 9600,
+        "note": "GPIO16 is also optional LoRa DIO1"
+      },
+      "pins": {
+        "lora_optional_external": {
+          "nss": 6,
+          "sck": 12,
+          "mosi": 11,
+          "miso": 13,
+          "rst": 19,
+          "busy": 20,
+          "dio1": 16,
+          "note": "microSD SPI; RST/BUSY on CAN header (conflicts with radar), DIO1 conflicts with GPS TX"
+        },
+        "display": {
+          "controller": "ST7262 RGB565",
+          "hsync": 46,
+          "vsync": 3,
+          "de": 5,
+          "pclk": 7,
+          "data": [
+            14,
+            38,
+            18,
+            17,
+            10,
+            39,
+            0,
+            45,
+            48,
+            47,
+            21,
+            1,
+            2,
+            42,
+            41,
+            40
+          ],
+          "backlight": "CH422G expander EXIO2",
+          "io_expander": {
+            "chip": "CH422G",
+            "sda": 8,
+            "scl": 9
+          }
+        },
+        "touch": {
+          "controller": "GT911",
+          "sda": 8,
+          "scl": 9,
+          "int": 4,
+          "rst": "CH422G expander EXIO1"
+        },
+        "radar_uart1": {
+          "rx": 19,
+          "tx": 20,
+          "note": "CAN header"
+        },
+        "radar_uart2": null,
+        "pir": null,
+        "aux": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "out": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "battery": {
+          "adc": null,
+          "ctrl": null
+        },
+        "prg_button": null,
+        "status_led": null,
+        "note": "GPIO0 is RGB data D6, so there is no PRG button on this board"
+      },
+      "mode": "Wi-Fi/BLE Hub Console with standalone touch dashboard",
+      "bin": "scannerdeck-radar-v4-touchui-20261226-020048-waveshare_s3_touch43.bin",
+      "display_type_options": [
+        "auto",
+        "none",
+        "ssd1306_128x64",
+        "sh1106_128x64",
+        "ssd1306_128x32",
+        "tft_st7789_320x240",
+        "tft_ili9341_320x240",
+        "tft_rgb_800x480"
+      ],
+      "display_type_default": "auto",
+      "camera_companion_support": true
+    }
+  ],
+  "touch_ui": {
+    "api": "GET/POST /api/touch/tab",
+    "post_fields": {
+      "tab": "home | nodes | detected | control | next",
+      "x,y": "simulated tap in screen pixels",
+      "locked": "true/false"
+    },
+    "tabs": [
+      "Home (live readings, alerts, link)",
+      "Nodes (heard nodes + last heard)",
+      "Detected (BLE/RF devices + Flipper/Spam badge)",
+      "Control (role cycle, BLE Discoverable/Passive/Off, stealth, screen lock)"
+    ],
+    "screen_lock": "taps ignored while locked; hold 1.5 s anywhere to unlock",
+    "tested_on_hardware": false
+  },
+  "camera_companion": {
+    "fields": {
+      "cam_url": "string, max 96 chars, default \"\" (e.g. http://192.168.1.180:81 or http://radar-cam.local:81); trailing slash stripped; must start with http:// or https://",
+      "cam_en": "bool, default false. Optional camera power gate on OUT1 (GPIO 38 on Heltec V4) via high-side P-MOSFET. OUT1 is only driven by the camera gate when cam_en is true AND cam_url is non-empty.",
+      "cam_active_low": "bool, default true (P-MOSFET gate active-low). Set false for an active-high switch."
+    },
+    "read_only": {
+      "cam_power_pin": "OUT1 GPIO for this board (-1 = none)",
+      "cam_power_on": "true when the gate is reserved/powered (cam_en && cam_url set)"
+    },
+    "nvs": "separate keys cam_url / cam_en / cam_al in namespace radar_cfg (cfg blob size unchanged, so saved settings from older firmware still load)",
+    "note": "The radar node never proxies video. The browser loads <cam_url>/stream or <cam_url>/capture directly from the camera companion board (port 81). Live preview only: no event capture, no SD/local storage, no USB drive."
+  },
+  "camera_companions": [
+    {
+      "id": "xiao_esp32s3_cam",
+      "display_name": "Seeed Studio XIAO ESP32-S3 Sense (camera companion, primary)",
+      "role": "camera_companion",
+      "primary": true,
+      "pio_envs": [
+        "xiao_esp32s3_cam"
+      ],
+      "build_flag": "-DCAM_BOARD_XIAO_S3=1",
+      "chip": "ESP32-S3 (8 MB flash, 8 MB OPI PSRAM)",
+      "camera_sensor": "OV2640 / OV3660 / OV5640 (auto-detected)",
+      "lora": "none",
+      "has_lora": false,
+      "has_oled": false,
+      "live_preview_only": true,
+      "storage": "none (no SD mount, no event capture, no USB mass storage)",
+      "http_port": 81,
+      "mdns": "radar-cam.local",
+      "setup_ap": "RADAR-CAM-SETUP",
+      "endpoints": {
+        "stream": "GET http://<cam-ip>:81/stream (multipart/x-mixed-replace; boundary=frame)",
+        "capture": "GET http://<cam-ip>:81/capture (image/jpeg)",
+        "status": "GET http://<cam-ip>:81/status (JSON)",
+        "setup": "GET/POST http://<cam-ip>:81/wifi (first-time Wi-Fi via softAP RADAR-CAM-SETUP, 192.168.4.1)"
+      },
+      "pins": {
+        "camera_dvp": {
+          "pwdn": null,
+          "reset": null,
+          "xclk": 10,
+          "siod": 40,
+          "sioc": 39,
+          "y9": 48,
+          "y8": 11,
+          "y7": 12,
+          "y6": 14,
+          "y5": 16,
+          "y4": 18,
+          "y3": 17,
+          "y2": 15,
+          "vsync": 38,
+          "href": 47,
+          "pclk": 13
+        }
+      },
+      "antenna": "U.FL external 2.4 GHz antenna included; route >= 25-30 mm from and 90 degrees orthogonal to the 915 MHz LoRa antenna",
+      "power": "5V pin, ~140 mA avg / ~350 mA peak while streaming",
+      "wiring_to_radar_node": "5V (>=1A regulated rail), GND, optional CAM_EN from radar node OUT1 (Heltec V4 GPIO 38) to high-side P-MOSFET gate"
+    },
+    {
+      "id": "esp32_cam_aithinker",
+      "display_name": "AI-Thinker ESP32-CAM (OV2640, camera companion)",
+      "role": "camera_companion",
+      "primary": false,
+      "pio_envs": [
+        "esp32_cam_aithinker"
+      ],
+      "build_flag": "-DCAM_BOARD_AI_THINKER=1",
+      "chip": "ESP32 (4 MB flash, 4 MB PSRAM)",
+      "camera_sensor": "OV2640",
+      "lora": "none",
+      "has_lora": false,
+      "has_oled": false,
+      "live_preview_only": true,
+      "storage": "none (no SD mount, no event capture, no USB mass storage)",
+      "http_port": 81,
+      "mdns": "radar-cam.local",
+      "setup_ap": "RADAR-CAM-SETUP",
+      "endpoints": {
+        "stream": "GET http://<cam-ip>:81/stream (multipart/x-mixed-replace; boundary=frame)",
+        "capture": "GET http://<cam-ip>:81/capture (image/jpeg)",
+        "status": "GET http://<cam-ip>:81/status (JSON)",
+        "setup": "GET/POST http://<cam-ip>:81/wifi (first-time Wi-Fi via softAP RADAR-CAM-SETUP, 192.168.4.1)"
+      },
+      "pins": {
+        "camera_dvp": {
+          "pwdn": 32,
+          "reset": null,
+          "xclk": 0,
+          "siod": 26,
+          "sioc": 27,
+          "y9": 35,
+          "y8": 34,
+          "y7": 39,
+          "y6": 36,
+          "y5": 21,
+          "y4": 19,
+          "y3": 18,
+          "y2": 5,
+          "vsync": 25,
+          "href": 23,
+          "pclk": 22
+        }
+      },
+      "antenna": "PCB antenna + IPEX (0-ohm select); keep >= 25-30 mm from and orthogonal to the LoRa antenna",
+      "power": "5V pin, ~180 mA avg / ~310 mA peak; needs 500 mA-1 A headroom; no USB (flash via FTDI/MB adapter, GPIO0 to GND)",
+      "wiring_to_radar_node": "5V (>=1A regulated rail), GND, optional CAM_EN from radar node OUT1 (Heltec V4 GPIO 38) to high-side P-MOSFET gate"
+    },
+    {
+      "id": "esp32s3_cam_wroom",
+      "display_name": "Freenove / ESP32-S3-CAM WROOM (camera companion)",
+      "role": "camera_companion",
+      "primary": false,
+      "pio_envs": [
+        "esp32s3_cam_wroom"
+      ],
+      "build_flag": "-DCAM_BOARD_ESP32S3_CAM=1",
+      "chip": "ESP32-S3 WROOM (8 MB flash, 8 MB OPI PSRAM)",
+      "camera_sensor": "OV2640 / OV3660 (auto-detected)",
+      "lora": "none",
+      "has_lora": false,
+      "has_oled": false,
+      "live_preview_only": true,
+      "storage": "none (no SD mount, no event capture, no USB mass storage)",
+      "http_port": 81,
+      "mdns": "radar-cam.local",
+      "setup_ap": "RADAR-CAM-SETUP",
+      "endpoints": {
+        "stream": "GET http://<cam-ip>:81/stream (multipart/x-mixed-replace; boundary=frame)",
+        "capture": "GET http://<cam-ip>:81/capture (image/jpeg)",
+        "status": "GET http://<cam-ip>:81/status (JSON)",
+        "setup": "GET/POST http://<cam-ip>:81/wifi (first-time Wi-Fi via softAP RADAR-CAM-SETUP, 192.168.4.1)"
+      },
+      "pins": {
+        "camera_dvp": {
+          "pwdn": null,
+          "reset": null,
+          "xclk": 15,
+          "siod": 4,
+          "sioc": 5,
+          "y9": 16,
+          "y8": 17,
+          "y7": 18,
+          "y6": 12,
+          "y5": 10,
+          "y4": 8,
+          "y3": 9,
+          "y2": 11,
+          "vsync": 6,
+          "href": 7,
+          "pclk": 13
+        }
+      },
+      "antenna": "PCB antenna; keep >= 25-30 mm from and orthogonal to the LoRa antenna",
+      "power": "5V pin, ~150-200 mA avg / ~350 mA peak",
+      "wiring_to_radar_node": "5V (>=1A regulated rail), GND, optional CAM_EN from radar node OUT1 (Heltec V4 GPIO 38) to high-side P-MOSFET gate"
+    }
+  ]
+}
