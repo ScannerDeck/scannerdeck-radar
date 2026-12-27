@@ -1,6 +1,6 @@
 # ScannerDeck Radar
 
-Documentation, board profiles, and pre-built firmware for **ScannerDeck Radar**: ESP32 LoRa-linked mmWave radar sensor nodes with a local Wi-Fi Hub web UI, BLE, GPS, touchscreen dashboards, and an optional Wi-Fi camera companion for live preview.
+Documentation, board profiles, pre-built firmware, and a signed Android companion APK for **ScannerDeck Radar**: ESP32 LoRa-linked mmWave radar sensor nodes with a local Wi-Fi Hub web UI, BLE, GPS, touchscreen dashboards, and an optional Wi-Fi camera companion for live preview.
 
 - Web Flasher (flash from your browser): <https://scannerdeck.com/radar/flasher>
 - Wiki: <https://scannerdeck.com/wiki>
@@ -14,7 +14,9 @@ Documentation, board profiles, and pre-built firmware for **ScannerDeck Radar**:
 | [`board_profiles.json`](board_profiles.json) | Supported boards, PlatformIO environment names, pin maps, display/GPS details, camera companion profiles |
 | [`docs/FLASHING.md`](docs/FLASHING.md) | How to flash pre-built firmware with the Web Flasher or `esptool` |
 | [`docs/CAMERA-COMPANION-WIRING.md`](docs/CAMERA-COMPANION-WIRING.md) | Camera companion wiring, power gate, and endpoints |
+| [`docs/ANDROID.md`](docs/ANDROID.md) | How to sideload the signed Android companion APK |
 | `firmware/` | Pre-built `.bin` files and `SHA256SUMS.txt` |
+| `android/` | Signed companion APK and `SHA256SUMS.txt` |
 
 The firmware source code is not included in this repository.
 
@@ -81,6 +83,12 @@ Or flash a pre-built `.bin` from `firmware/` with `esptool`. See [`docs/FLASHING
 - Attach the LoRa antenna **before** powering a LoRa board.
 - On the Heltec V4-R2, Vext (GPIO36) is **active LOW**.
 
+## Android Companion App (APK)
+
+A signed companion app for Android 8.0+ phones and tablets, including Samsung Galaxy devices. Install [`android/scannerdeck-radar.apk`](android/scannerdeck-radar.apk) and follow [`docs/ANDROID.md`](docs/ANDROID.md). The same APK is linked from the [Web Flasher](https://scannerdeck.com/radar/flasher) page.
+
+The app opens the off-grid Hub at `http://192.168.4.1/` or a LAN IP, Cloud Radar at <https://scannerdeck.com/radar/>, and can scan/connect over native BLE 5.0. Location sharing is **OFF by default**.
+
 ## Free locally, optional cloud membership
 
 The **local node UI and LAN camera preview are free**. The optional **ScannerDeck Cloud Radar membership** adds remote cloud sync and web camera preview when you are away from your network. Local features do not require a membership.
@@ -93,4 +101,4 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for bug reports, board/device requests, a
 
 ## License
 
-Documentation and board profiles are MIT licensed. Pre-built firmware binaries are © ScannerDeck. See [LICENSE](LICENSE).
+Documentation and board profiles are MIT licensed. Pre-built firmware binaries and the Android APK are © ScannerDeck. See [LICENSE](LICENSE).

@@ -1,6 +1,6 @@
 ScannerDeck Radar — License Notice
 
-This repository contains two kinds of material with different terms.
+This repository contains three kinds of material with different terms.
 
 --------------------------------------------------------------------
 1. Documentation and board profiles — MIT License
@@ -44,3 +44,20 @@ another product, without prior written permission from ScannerDeck.
 
 The firmware is provided "AS IS", without warranty of any kind. Flashing
 firmware is done at your own risk.
+
+--------------------------------------------------------------------
+3. Pre-built Android APK — (c) ScannerDeck, all rights reserved
+--------------------------------------------------------------------
+Applies to: android/scannerdeck-radar.apk.
+
+Copyright (c) 2026 ScannerDeck. All rights reserved.
+
+You may download the APK free of charge and install it on Android devices
+that you own or control, for your personal or internal use.
+
+You may NOT redistribute, mirror, sell, modify, repackage, or create
+derivative works from the APK, or extract or reuse it in another product,
+without prior written permission from ScannerDeck.
+
+The APK is provided "AS IS", without warranty of any kind. Installing it
+is done at your own risk.
