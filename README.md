@@ -2,10 +2,13 @@
 
 Documentation, board profiles, pre-built firmware, and a signed Android companion APK for **ScannerDeck Radar**: ESP32 LoRa-linked mmWave radar sensor nodes with a local Wi-Fi Hub web UI, BLE, GPS, touchscreen dashboards, and an optional Wi-Fi camera companion for live preview.
 
-- Web Flasher (flash from your browser): <https://scannerdeck.com/radar/flasher>
+- Latest firmware release: <https://github.com/ScannerDeck/scannerdeck-radar/releases/latest>
+- Web Flasher (flash from your browser): <https://flasher.scannerdeck.com/>
 - Wiki: <https://scannerdeck.com/wiki>
 - Community: <https://scannerdeck.com/community>
 - Request a board or sensor: <https://scannerdeck.com/radar/request-device>
+
+Current firmware: **v4.3.1-20261228.10**. Download the factory and app images for this version from the [latest release](https://github.com/ScannerDeck/scannerdeck-radar/releases/latest).
 
 ## What's in this repository
 
@@ -22,7 +25,7 @@ The firmware source code is not included in this repository.
 
 ## What it does
 
-- **One unified firmware** for every supported radar board. Each node runs as **RX hub (N0)**, **TX sensor (N1–N16)**, or **TX + Mesh Relay**, switchable at runtime.
+- **One unified firmware** for every supported radar board. Each node runs as an **RX hub**, a **TX sensor**, or **TX + Mesh Relay**, switchable at runtime.
 - **mmWave radar sensing** over UART with boot-time sensor auto-detect and primary + secondary sensor fusion.
 - **LoRa mesh** (SX1262) with multi-hop relay, keyed packet authentication, and optional AES-128 payload encryption.
 - **Local Wi-Fi Hub UI** served by the node: radar scope, map, 3D view, setup wizard, node list, event log, outputs and dry-contact inputs. Works on your LAN with no cloud account.
@@ -33,37 +36,43 @@ The firmware source code is not included in this repository.
 
 ## Supported radar boards
 
-| Board | Firmware environment | Chip | LoRa | Display |
-| --- | --- | --- | --- | --- |
-| Heltec WiFi LoRa 32 V4-R2 | `radar_unified` | ESP32-S3R2 | SX1262 + FEM | 0.96" OLED 128x64 |
-| Heltec WiFi LoRa 32 V3 | `heltec_v3` | ESP32-S3 | SX1262 | 0.96" OLED 128x64 |
-| LilyGO T-Beam Supreme | `lilygo_tbeam_supreme` | ESP32-S3 | SX1262 | SH1106 OLED 128x64, built-in GPS |
-| LilyGO T3-S3 | `lilygo_t3s3` | ESP32-S3 | SX1262 | OLED 128x64 |
-| Seeed XIAO ESP32-S3 + Wio-SX1262 | `xiao_esp32s3_lora` | ESP32-S3 | Wio-SX1262 | none |
-| Generic ESP32-S3 DevKit | `generic_esp32s3` | ESP32-S3 | optional external SX1262 | none |
-| LilyGO T-Deck / T-Deck Plus | `lilygo_tdeck` | ESP32-S3 | SX1262 | 320x240 touch TFT |
-| ESP32-2432S028 "Cheap Yellow Display" (CYD) | `cyd_2432s028` | ESP32 | optional external SX1262 | 320x240 touch TFT |
-| Waveshare ESP32-S3 Touch LCD 4.3" | `waveshare_s3_touch43` | ESP32-S3 | optional external SX1262 | 800x480 RGB touch LCD |
+| Board | Firmware environment | Chip | LoRa | Display | Status |
+| --- | --- | --- | --- | --- | --- |
+| ESP32-S3 LoRa OLED | `radar_unified` | ESP32-S3R2 | SX1262 + FEM | 0.96" OLED 128x64 | **Tested** |
+| ESP32 DevKit Headless | `esp32_devkit` | ESP32 | none | none | **Tested** |
+| ESP32-S3 LoRa OLED (V3 pinout) | `heltec_v3` | ESP32-S3 | SX1262 | 0.96" OLED 128x64 | |
+| ESP32-S3 LoRa GPS OLED | `lilygo_tbeam_supreme` | ESP32-S3 | SX1262 | SH1106 OLED 128x64, built-in GPS | |
+| ESP32-S3 LoRa OLED (4 MB) | `lilygo_t3s3` | ESP32-S3 | SX1262 | OLED 128x64 | |
+| ESP32-S3 Compact LoRa | `xiao_esp32s3_lora` | ESP32-S3 | SX1262 | none | |
+| ESP32-S3 DevKit Headless | `generic_esp32s3` | ESP32-S3 | optional external SX1262 | none | |
+| ESP32-S3 Handheld Keyboard | `lilygo_tdeck` | ESP32-S3 | SX1262 | 320x240 touch TFT | |
+| ESP32 Touch LCD 2.8" | `cyd_2432s028` | ESP32 | optional external SX1262 | 320x240 touch TFT | |
+| ESP32-S3 Touch LCD 4.3" | `waveshare_s3_touch43` | ESP32-S3 | optional external SX1262 | 800x480 RGB touch LCD | |
+
+Only **ESP32-S3 LoRa OLED** and **ESP32 DevKit Headless** are marked Tested. Other boards are supported by the firmware but have not been physically tested.
 
 ## Supported camera companion boards
 
 | Board | Firmware environment |
 | --- | --- |
-| Seeed Studio XIAO ESP32-S3 Sense (primary) | `xiao_esp32s3_cam` |
-| AI-Thinker ESP32-CAM | `esp32_cam_aithinker` |
-| Freenove ESP32-S3-CAM (WROOM) | `esp32s3_cam_wroom` |
+| ESP32-S3 Sense camera companion (primary) | `xiao_esp32s3_cam` |
+| ESP32-CAM camera companion | `esp32_cam_aithinker` |
+| ESP32-S3-CAM camera companion | `esp32s3_cam_wroom` |
 
 ## Pre-built firmware files
 
 | Board | File |
 | --- | --- |
-| Heltec WiFi LoRa 32 V4-R2 (unified firmware, default profile) | `firmware/scannerdeck-radar-unified.bin` |
-| LilyGO T-Deck / T-Deck Plus | `firmware/scannerdeck-radar-lilygo-tdeck.bin` |
-| Seeed XIAO ESP32-S3 Sense camera companion | `firmware/scannerdeck-cam-xiao-esp32s3.bin` |
-| AI-Thinker ESP32-CAM camera companion | `firmware/scannerdeck-cam-aithinker.bin` |
-| Freenove ESP32-S3-CAM camera companion | `firmware/scannerdeck-cam-freenove-esp32s3.bin` |
+| ESP32-S3 LoRa OLED (unified firmware, default profile) | `firmware/scannerdeck-radar-unified.bin` |
+| ESP32 DevKit Headless | `firmware/scannerdeck-radar-devkit.bin` |
+| ESP32-S3 Handheld Keyboard | `firmware/scannerdeck-radar-lilygo-tdeck.bin` |
+| ESP32-S3 Sense camera companion | `firmware/scannerdeck-cam-xiao-esp32s3.bin` |
+| ESP32-CAM camera companion | `firmware/scannerdeck-cam-aithinker.bin` |
+| ESP32-S3-CAM camera companion | `firmware/scannerdeck-cam-freenove-esp32s3.bin` |
 
-Other radar board profiles are listed in [`board_profiles.json`](board_profiles.json) and can be flashed from the [Web Flasher](https://scannerdeck.com/radar/flasher).
+The files in `firmware/` are app images (flash at `0x10000`). Only the ESP32-S3 LoRa OLED and ESP32 DevKit Headless files are on v4.3.1-20261228.10; the others are earlier builds. Factory images for fresh or erased boards (flash at `0x0`, which clears saved settings) are on the [latest release](https://github.com/ScannerDeck/scannerdeck-radar/releases/latest). ESP32 DevKit Headless updates are USB-only for now.
+
+Other radar board profiles are listed in [`board_profiles.json`](board_profiles.json) and can be flashed from the [Web Flasher](https://flasher.scannerdeck.com/).
 
 ## Supported sensors
 
@@ -74,20 +83,20 @@ Other radar board profiles are listed in [`board_profiles.json`](board_profiles.
 
 ## Flashing
 
-Easiest: open the **Web Flasher** in Chrome or Edge: <https://scannerdeck.com/radar/flasher>.
+Easiest: open the **Web Flasher** in Chrome or Edge: <https://flasher.scannerdeck.com/>.
 
-Or flash a pre-built `.bin` from `firmware/` with `esptool`. See [`docs/FLASHING.md`](docs/FLASHING.md).
+Or download firmware from the [latest release](https://github.com/ScannerDeck/scannerdeck-radar/releases/latest), or use a pre-built `.bin` from `firmware/`, and flash it with `esptool`. See [`docs/FLASHING.md`](docs/FLASHING.md).
 
 ### Hardware safety
 
 - Attach the LoRa antenna **before** powering a LoRa board.
-- On the Heltec V4-R2, Vext (GPIO36) is **active LOW**.
+- On the ESP32-S3 LoRa OLED board, Vext (GPIO36) is **active LOW**.
 
 ## Android Companion App (APK)
 
-A signed companion app for Android 8.0+ phones and tablets, including Samsung Galaxy devices. Install [`android/scannerdeck-radar.apk`](android/scannerdeck-radar.apk) and follow [`docs/ANDROID.md`](docs/ANDROID.md). The same APK is linked from the [Web Flasher](https://scannerdeck.com/radar/flasher) page.
+A signed companion app for Android 8.0+ phones and tablets. Install [`android/scannerdeck-radar.apk`](android/scannerdeck-radar.apk) and follow [`docs/ANDROID.md`](docs/ANDROID.md). The same APK is linked from the [Web Flasher](https://flasher.scannerdeck.com/) page.
 
-The app opens the off-grid Hub at `http://192.168.4.1/` or a LAN IP, Cloud Radar at <https://scannerdeck.com/radar/>, and can scan/connect over native BLE 5.0. Location sharing is **OFF by default**.
+The app opens the off-grid Hub at the node's local address, Cloud Radar at <https://scannerdeck.com/radar/>, and can scan/connect over native BLE 5.0. Location sharing is **OFF by default**.
 
 ## Free locally, optional cloud membership
 

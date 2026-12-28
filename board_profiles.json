@@ -1,5 +1,6 @@
 {
   "generated": "2026-12-26 America/Chicago",
+  "firmware_dir": "/radar/static/firmware",
   "pin_note": "GPIO numbers. GPS rx = ESP32 RX (GPS TX -> ESP32). null = not present.",
   "display_type": {
     "nvs_key": "disp_type",
@@ -15,7 +16,7 @@
       "tft_ili9341_320x240",
       "tft_rgb_800x480"
     ],
-    "note": "auto picks the board's built-in screen: OLED on Heltec/T-Beam/T3-S3, the built-in touchscreen on lilygo_tdeck / cyd_2432s028 / waveshare_s3_touch43. Any tft_* name selects the board's built-in touchscreen."
+    "note": "auto picks the board's built-in screen: OLED on the ESP32-S3 LoRa OLED boards, the built-in touchscreen on lilygo_tdeck / cyd_2432s028 / waveshare_s3_touch43. Any tft_* name selects the board's built-in touchscreen."
   },
   "gps": {
     "api": "GET/POST /api/gps",
@@ -25,9 +26,11 @@
   "boards": [
     {
       "id": "heltec_v4",
-      "display_name": "Heltec WiFi LoRa 32 V4-R2",
+      "display_name": "ESP32-S3 · LoRa · OLED (Rev 4)",
       "pio_envs": [
-        "radar_unified"
+        "radar_unified",
+        "node_a_tx",
+        "node_b_rx"
       ],
       "build_flag": "(default)",
       "chip": "ESP32-S3R2",
@@ -99,7 +102,11 @@
           "ctx_v43": 5
         }
       },
-      "bin": "scannerdeck-radar-v4-multiboard-20261226-005559-radar_unified.bin",
+      "bin": "sd-v431-20261228.10-s3-app.bin",
+      "extra_bins": [
+        "scannerdeck-radar-v4-multiboard-20261226-005559-node_a_tx.bin",
+        "scannerdeck-radar-v4-multiboard-20261226-005559-node_b_rx.bin"
+      ],
       "display_type_options": [
         "auto",
         "none",
@@ -111,11 +118,37 @@
         "tft_rgb_800x480"
       ],
       "display_type_default": "auto",
-      "camera_companion_support": true
+      "camera_companion_support": true,
+      "fw_version": "v4.3.1-20261228.10",
+      "family": "ESP32-S3 LoRa",
+      "solar_repeater_supported": true,
+      "solar_repeater_note": "Solar Repeater preset supported: mesh relay/propagation ON by default, duty-cycle light sleep, battery telemetry, brownout guard, LED stealth. Location sharing OFF by default.",
+      "flash_parts": [
+        {
+          "file": "scannerdeck-s3-bootloader-16mb.bin",
+          "offset": 0
+        },
+        {
+          "file": "scannerdeck-s3-partitions.bin",
+          "offset": 32768
+        },
+        {
+          "file": "boot_app0.bin",
+          "offset": 57344
+        },
+        {
+          "file": "sd-v431-20261228.10-s3-app.bin",
+          "offset": 65536
+        }
+      ],
+      "factory_bin": "sd-v431-20261228.10-s3-factory.bin",
+      "factory_offset": 0,
+      "file": "sd-v431-20261228.10-s3-app.bin",
+      "tested": true
     },
     {
       "id": "heltec_v3",
-      "display_name": "Heltec WiFi LoRa 32 V3",
+      "display_name": "ESP32-S3 · LoRa · OLED",
       "pio_envs": [
         "heltec_v3"
       ],
@@ -183,7 +216,7 @@
         "prg_button": 0,
         "status_led": 35
       },
-      "bin": "scannerdeck-radar-v4-multiboard-20261226-005559-heltec_v3.bin",
+      "bin": "sd-v431-20261228.10-s3-app.bin",
       "display_type_options": [
         "auto",
         "none",
@@ -195,11 +228,514 @@
         "tft_rgb_800x480"
       ],
       "display_type_default": "auto",
-      "camera_companion_support": true
+      "camera_companion_support": true,
+      "fw_version": "v4.3.1-20261228.10",
+      "family": "ESP32-S3 LoRa",
+      "solar_repeater_supported": true,
+      "solar_repeater_note": "Solar Repeater preset supported: mesh relay/propagation ON by default, duty-cycle light sleep, battery telemetry, brownout guard, LED stealth. Location sharing OFF by default.",
+      "flash_parts": [
+        {
+          "file": "scannerdeck-s3-bootloader.bin",
+          "offset": 0
+        },
+        {
+          "file": "scannerdeck-s3-partitions.bin",
+          "offset": 32768
+        },
+        {
+          "file": "boot_app0.bin",
+          "offset": 57344
+        },
+        {
+          "file": "sd-v431-20261228.10-s3-app.bin",
+          "offset": 65536
+        }
+      ],
+      "factory_bin": "sd-v431-20261228.10-s3-factory.bin",
+      "factory_offset": 0,
+      "file": "sd-v431-20261228.10-s3-app.bin"
+    },
+    {
+      "id": "esp32_devkit",
+      "display_name": "ESP32 DevKit · Headless",
+      "family": "ESP32 DevKit",
+      "mcu": "ESP32 (Wi-Fi + BLE)",
+      "fw_version": "v4.3.1-20261228.10",
+      "bin": "sd-v431-20261228.10-devkit-app.bin",
+      "file": "sd-v431-20261228.10-devkit-app.bin",
+      "factory_bin": "sd-v431-20261228.10-devkit-factory.bin",
+      "notes": "Standard ESP32 DevKit headless node (Wi-Fi + BLE, no LCD required). Pair via 2-minute Adopt Window + BOOT button or USB serial 6-digit code.",
+      "firmware": {
+        "version": "v4.3.1-20261228.10",
+        "file": "sd-v431-20261228.10-devkit-app.bin",
+        "bin": "sd-v431-20261228.10-devkit-app.bin",
+        "factory_bin": "sd-v431-20261228.10-devkit-factory.bin"
+      },
+      "chip": "ESP32",
+      "flash_parts": [
+        {
+          "file": "scannerdeck-esp32-bootloader.bin",
+          "offset": 4096
+        },
+        {
+          "file": "scannerdeck-esp32-hugeapp-partitions.bin",
+          "offset": 32768
+        },
+        {
+          "file": "boot_app0.bin",
+          "offset": 57344
+        },
+        {
+          "file": "sd-v431-20261228.10-devkit-app.bin",
+          "offset": 65536
+        }
+      ],
+      "tested": true
+    },
+    {
+      "id": "heltec_wsl_v3",
+      "display_name": "ESP32-S3 · LoRa · Headless",
+      "pio_envs": [
+        "heltec_wsl_v3"
+      ],
+      "build_flag": "-DBOARD_HELTEC_WSL_V3=1",
+      "chip": "ESP32-S3",
+      "lora": "SX1262",
+      "has_lora": true,
+      "oled": "none (no display)",
+      "has_oled": false,
+      "default_display": "none",
+      "gps": {
+        "builtin": false,
+        "uart": "UART2",
+        "rx": 41,
+        "tx": 42,
+        "pps": null,
+        "en": null,
+        "baud": 9600,
+        "note": "Optional external GPS on UART2"
+      },
+      "pins": {
+        "lora": {
+          "nss": 8,
+          "sck": 9,
+          "mosi": 10,
+          "miso": 11,
+          "rst": 12,
+          "busy": 13,
+          "dio1": 14
+        },
+        "vext": 36,
+        "vext_active": "LOW",
+        "battery": {
+          "adc": 1,
+          "ctrl": 37,
+          "ctrl_enable_level": "LOW",
+          "multiplier": 4.9
+        },
+        "prg_button": 0,
+        "status_led": 35,
+        "radar_uart1": {
+          "rx": 47,
+          "tx": 48
+        },
+        "display": "none"
+      },
+      "bin": "sd-v431-20261228.10-s3-app.bin",
+      "display_type_options": [
+        "auto",
+        "none",
+        "ssd1306_128x64",
+        "sh1106_128x64",
+        "ssd1306_128x32",
+        "tft_st7789_320x240",
+        "tft_ili9341_320x240",
+        "tft_rgb_800x480"
+      ],
+      "display_type_default": "auto",
+      "camera_companion_support": true,
+      "fw_version": "v4.3.1-20261228.10",
+      "family": "ESP32-S3 LoRa",
+      "solar_repeater_supported": true,
+      "notes": "Compact ESP32-S3 + SX1262 board without a display. Same LoRa/battery pin map as the V3 family. Good low-cost solar repeater.",
+      "solar_repeater_note": "Solar Repeater preset supported: mesh relay/propagation ON by default, duty-cycle light sleep, battery telemetry, brownout guard, LED stealth. Location sharing OFF by default.",
+      "flash_parts": [
+        {
+          "file": "scannerdeck-s3-bootloader.bin",
+          "offset": 0
+        },
+        {
+          "file": "scannerdeck-s3-partitions.bin",
+          "offset": 32768
+        },
+        {
+          "file": "boot_app0.bin",
+          "offset": 57344
+        },
+        {
+          "file": "sd-v431-20261228.10-s3-app.bin",
+          "offset": 65536
+        }
+      ],
+      "factory_bin": "sd-v431-20261228.10-s3-factory.bin",
+      "factory_offset": 0,
+      "file": "sd-v431-20261228.10-s3-app.bin"
+    },
+    {
+      "id": "heltec_wireless_tracker",
+      "display_name": "ESP32-S3 · LoRa · GPS · TFT",
+      "pio_envs": [
+        "heltec_wireless_tracker"
+      ],
+      "build_flag": "-DBOARD_HELTEC_TRACKER=1",
+      "chip": "ESP32-S3",
+      "lora": "SX1262",
+      "has_lora": true,
+      "oled": "0.96in TFT (not driven by this build; headless)",
+      "has_oled": false,
+      "default_display": "none",
+      "gps": {
+        "builtin": true,
+        "uart": "UART2",
+        "rx": 33,
+        "tx": 34,
+        "pps": null,
+        "en": null,
+        "baud": 115200,
+        "note": "Built-in UC6580 GNSS. Location sharing stays OFF by default."
+      },
+      "pins": {
+        "lora": {
+          "nss": 8,
+          "sck": 9,
+          "mosi": 10,
+          "miso": 11,
+          "rst": 12,
+          "busy": 13,
+          "dio1": 14
+        },
+        "vext": 3,
+        "vext_active": "HIGH",
+        "battery": {
+          "adc": 1,
+          "ctrl": 2,
+          "ctrl_enable_level": "HIGH",
+          "multiplier": 4.9
+        },
+        "prg_button": 0,
+        "status_led": 18,
+        "radar_uart1": {
+          "rx": 47,
+          "tx": 48
+        },
+        "display": "ST7735 TFT CS38 DC40 MOSI42 SCK41 RST39 BL21"
+      },
+      "bin": "scannerdeck-radar-v4.1.0-heltec_wireless_tracker.bin",
+      "display_type_options": [
+        "auto",
+        "none",
+        "ssd1306_128x64",
+        "sh1106_128x64",
+        "ssd1306_128x32",
+        "tft_st7789_320x240",
+        "tft_ili9341_320x240",
+        "tft_rgb_800x480"
+      ],
+      "display_type_default": "auto",
+      "camera_companion_support": true,
+      "fw_version": "v4.3.1-20261227.3",
+      "family": "ESP32-S3 LoRa",
+      "solar_repeater_supported": true,
+      "notes": "ESP32-S3 + SX1262 with built-in GNSS and small TFT.",
+      "solar_repeater_note": "Solar Repeater preset supported: mesh relay/propagation ON by default, duty-cycle light sleep, battery telemetry, brownout guard, LED stealth. Location sharing OFF by default.",
+      "flash_parts": [
+        {
+          "file": "scannerdeck-s3-bootloader.bin",
+          "offset": 0
+        },
+        {
+          "file": "scannerdeck-s3-partitions.bin",
+          "offset": 32768
+        },
+        {
+          "file": "boot_app0.bin",
+          "offset": 57344
+        },
+        {
+          "file": "scannerdeck-radar-v4.1.0-heltec_wireless_tracker.bin",
+          "offset": 65536
+        }
+      ],
+      "factory_bin": "scannerdeck-radar-v4.1.0-heltec_wireless_tracker-factory.bin",
+      "factory_offset": 0
+    },
+    {
+      "id": "heltec_vm_e213",
+      "display_name": "ESP32-S3 · LoRa · E-Ink 2.13\"",
+      "pio_envs": [
+        "heltec_vm_e213"
+      ],
+      "build_flag": "-DBOARD_HELTEC_VM_E213=1",
+      "chip": "ESP32-S3",
+      "lora": "SX1262",
+      "has_lora": true,
+      "oled": "2.13in e-ink (not driven by this build; headless)",
+      "has_oled": false,
+      "default_display": "none",
+      "gps": {
+        "builtin": false,
+        "uart": "UART2",
+        "rx": 47,
+        "tx": 48,
+        "pps": null,
+        "en": null,
+        "baud": 9600,
+        "note": "Optional external GPS on UART2"
+      },
+      "pins": {
+        "lora": {
+          "nss": 8,
+          "sck": 9,
+          "mosi": 10,
+          "miso": 11,
+          "rst": 12,
+          "busy": 13,
+          "dio1": 14
+        },
+        "vext": 18,
+        "vext_active": "HIGH",
+        "battery": {
+          "adc": 7,
+          "ctrl": 46,
+          "ctrl_enable_level": "HIGH",
+          "multiplier": 4.9
+        },
+        "prg_button": 0,
+        "status_led": 45,
+        "radar_uart1": {
+          "rx": 38,
+          "tx": 39
+        },
+        "display": "E-ink CS5 BUSY1 DC2 RES3 SCLK4 MOSI6"
+      },
+      "bin": "scannerdeck-radar-v4.1.0-heltec_vm_e213.bin",
+      "display_type_options": [
+        "auto",
+        "none",
+        "ssd1306_128x64",
+        "sh1106_128x64",
+        "ssd1306_128x32",
+        "tft_st7789_320x240",
+        "tft_ili9341_320x240",
+        "tft_rgb_800x480"
+      ],
+      "display_type_default": "auto",
+      "camera_companion_support": true,
+      "fw_version": "v4.3.1-20261227.3",
+      "family": "ESP32-S3 LoRa",
+      "solar_repeater_supported": true,
+      "notes": "ESP32-S3 + SX1262 with 2.13in e-ink.",
+      "solar_repeater_note": "Solar Repeater preset supported: mesh relay/propagation ON by default, duty-cycle light sleep, battery telemetry, brownout guard, LED stealth. Location sharing OFF by default.",
+      "flash_parts": [
+        {
+          "file": "scannerdeck-s3-bootloader.bin",
+          "offset": 0
+        },
+        {
+          "file": "scannerdeck-s3-partitions.bin",
+          "offset": 32768
+        },
+        {
+          "file": "boot_app0.bin",
+          "offset": 57344
+        },
+        {
+          "file": "scannerdeck-radar-v4.1.0-heltec_vm_e213.bin",
+          "offset": 65536
+        }
+      ],
+      "factory_bin": "scannerdeck-radar-v4.1.0-heltec_vm_e213-factory.bin",
+      "factory_offset": 0
+    },
+    {
+      "id": "heltec_vm_e290",
+      "display_name": "ESP32-S3 · LoRa · E-Ink 2.9\"",
+      "pio_envs": [
+        "heltec_vm_e290"
+      ],
+      "build_flag": "-DBOARD_HELTEC_VM_E290=1",
+      "chip": "ESP32-S3",
+      "lora": "SX1262",
+      "has_lora": true,
+      "oled": "2.9in e-ink (not driven by this build; headless)",
+      "has_oled": false,
+      "default_display": "none",
+      "gps": {
+        "builtin": false,
+        "uart": "UART2",
+        "rx": 47,
+        "tx": 48,
+        "pps": null,
+        "en": null,
+        "baud": 9600,
+        "note": "Optional external GPS on UART2"
+      },
+      "pins": {
+        "lora": {
+          "nss": 8,
+          "sck": 9,
+          "mosi": 10,
+          "miso": 11,
+          "rst": 12,
+          "busy": 13,
+          "dio1": 14
+        },
+        "vext": 18,
+        "vext_active": "HIGH",
+        "battery": {
+          "adc": 7,
+          "ctrl": 46,
+          "ctrl_enable_level": "HIGH",
+          "multiplier": 4.9
+        },
+        "prg_button": 0,
+        "status_led": 45,
+        "radar_uart1": {
+          "rx": 38,
+          "tx": 39
+        },
+        "display": "E-ink CS3 BUSY6 DC4 RES5 SCLK2 MOSI1"
+      },
+      "bin": "scannerdeck-radar-v4.1.0-heltec_vm_e290.bin",
+      "display_type_options": [
+        "auto",
+        "none",
+        "ssd1306_128x64",
+        "sh1106_128x64",
+        "ssd1306_128x32",
+        "tft_st7789_320x240",
+        "tft_ili9341_320x240",
+        "tft_rgb_800x480"
+      ],
+      "display_type_default": "auto",
+      "camera_companion_support": true,
+      "fw_version": "v4.3.1-20261227.3",
+      "family": "ESP32-S3 LoRa",
+      "solar_repeater_supported": true,
+      "notes": "ESP32-S3 + SX1262 with 2.9in e-ink.",
+      "solar_repeater_note": "Solar Repeater preset supported: mesh relay/propagation ON by default, duty-cycle light sleep, battery telemetry, brownout guard, LED stealth. Location sharing OFF by default.",
+      "flash_parts": [
+        {
+          "file": "scannerdeck-s3-bootloader.bin",
+          "offset": 0
+        },
+        {
+          "file": "scannerdeck-s3-partitions.bin",
+          "offset": 32768
+        },
+        {
+          "file": "boot_app0.bin",
+          "offset": 57344
+        },
+        {
+          "file": "scannerdeck-radar-v4.1.0-heltec_vm_e290.bin",
+          "offset": 65536
+        }
+      ],
+      "factory_bin": "scannerdeck-radar-v4.1.0-heltec_vm_e290-factory.bin",
+      "factory_offset": 0
+    },
+    {
+      "id": "heltec_vm_t190",
+      "display_name": "ESP32-S3 · LoRa · TFT 1.9\"",
+      "pio_envs": [
+        "heltec_vm_t190"
+      ],
+      "build_flag": "-DBOARD_HELTEC_VM_T190=1",
+      "chip": "ESP32-S3",
+      "lora": "SX1262",
+      "has_lora": true,
+      "oled": "1.9in ST7789 TFT (not driven by this build; headless)",
+      "has_oled": false,
+      "default_display": "none",
+      "gps": {
+        "builtin": false,
+        "uart": "UART2",
+        "rx": 33,
+        "tx": 34,
+        "pps": null,
+        "en": null,
+        "baud": 9600,
+        "note": "Optional external GPS on UART2"
+      },
+      "pins": {
+        "lora": {
+          "nss": 8,
+          "sck": 9,
+          "mosi": 10,
+          "miso": 11,
+          "rst": 12,
+          "busy": 13,
+          "dio1": 14
+        },
+        "vext": 5,
+        "vext_active": "HIGH",
+        "battery": {
+          "adc": 6,
+          "ctrl": 46,
+          "ctrl_enable_level": "HIGH",
+          "multiplier": 4.9
+        },
+        "prg_button": 0,
+        "status_led": null,
+        "radar_uart1": {
+          "rx": 26,
+          "tx": 21
+        },
+        "display": "ST7789 CS39 DC47 MOSI48 SCK38 RST40"
+      },
+      "bin": "scannerdeck-radar-v4.1.0-heltec_vm_t190.bin",
+      "display_type_options": [
+        "auto",
+        "none",
+        "ssd1306_128x64",
+        "sh1106_128x64",
+        "ssd1306_128x32",
+        "tft_st7789_320x240",
+        "tft_ili9341_320x240",
+        "tft_rgb_800x480"
+      ],
+      "display_type_default": "auto",
+      "camera_companion_support": true,
+      "fw_version": "v4.3.1-20261227.3",
+      "family": "ESP32-S3 LoRa",
+      "solar_repeater_supported": true,
+      "notes": "ESP32-S3 + SX1262 with 1.9in TFT.",
+      "solar_repeater_note": "Solar Repeater preset supported: mesh relay/propagation ON by default, duty-cycle light sleep, battery telemetry, brownout guard, LED stealth. Location sharing OFF by default.",
+      "flash_parts": [
+        {
+          "file": "scannerdeck-s3-bootloader.bin",
+          "offset": 0
+        },
+        {
+          "file": "scannerdeck-s3-partitions.bin",
+          "offset": 32768
+        },
+        {
+          "file": "boot_app0.bin",
+          "offset": 57344
+        },
+        {
+          "file": "scannerdeck-radar-v4.1.0-heltec_vm_t190.bin",
+          "offset": 65536
+        }
+      ],
+      "factory_bin": "scannerdeck-radar-v4.1.0-heltec_vm_t190-factory.bin",
+      "factory_offset": 0
     },
     {
       "id": "lilygo_tbeam_supreme",
-      "display_name": "LilyGO T-Beam Supreme (ESP32-S3)",
+      "display_name": "ESP32-S3 · LoRa · GPS · OLED",
       "pio_envs": [
         "lilygo_tbeam_supreme"
       ],
@@ -268,7 +804,7 @@
           "irq": 40
         }
       },
-      "bin": "scannerdeck-radar-v4-multiboard-20261226-005559-lilygo_tbeam_supreme.bin",
+      "bin": "scannerdeck-radar-v4.1.0-lilygo_tbeam_supreme.bin",
       "display_type_options": [
         "auto",
         "none",
@@ -280,11 +816,33 @@
         "tft_rgb_800x480"
       ],
       "display_type_default": "auto",
-      "camera_companion_support": true
+      "camera_companion_support": true,
+      "fw_version": "v4.3.1-20261227.3",
+      "flash_parts": [
+        {
+          "file": "scannerdeck-s3-bootloader.bin",
+          "offset": 0
+        },
+        {
+          "file": "scannerdeck-s3-partitions.bin",
+          "offset": 32768
+        },
+        {
+          "file": "boot_app0.bin",
+          "offset": 57344
+        },
+        {
+          "file": "scannerdeck-radar-v4.1.0-lilygo_tbeam_supreme.bin",
+          "offset": 65536
+        }
+      ],
+      "factory_bin": "scannerdeck-radar-v4.1.0-lilygo_tbeam_supreme-factory.bin",
+      "factory_offset": 0,
+      "family": "ESP32-S3 LoRa"
     },
     {
       "id": "lilygo_t3s3",
-      "display_name": "LilyGO T3-S3",
+      "display_name": "ESP32-S3 · LoRa · OLED (4MB)",
       "pio_envs": [
         "lilygo_t3s3"
       ],
@@ -341,13 +899,13 @@
         "battery": {
           "adc": 1,
           "ctrl": null,
-          "multiplier": 2.0
+          "multiplier": 2
         },
         "prg_button": 0,
         "status_led": 37
       },
       "flash": "4MB, huge_app partition",
-      "bin": "scannerdeck-radar-v4-multiboard-20261226-005559-lilygo_t3s3.bin",
+      "bin": "scannerdeck-radar-v4.1.0-lilygo_t3s3.bin",
       "display_type_options": [
         "auto",
         "none",
@@ -359,11 +917,33 @@
         "tft_rgb_800x480"
       ],
       "display_type_default": "auto",
-      "camera_companion_support": true
+      "camera_companion_support": true,
+      "fw_version": "v4.3.1-20261227.3",
+      "flash_parts": [
+        {
+          "file": "scannerdeck-s3-bootloader-4mb.bin",
+          "offset": 0
+        },
+        {
+          "file": "scannerdeck-esp32-hugeapp-partitions.bin",
+          "offset": 32768
+        },
+        {
+          "file": "boot_app0.bin",
+          "offset": 57344
+        },
+        {
+          "file": "scannerdeck-radar-v4.1.0-lilygo_t3s3.bin",
+          "offset": 65536
+        }
+      ],
+      "factory_bin": "scannerdeck-radar-v4.1.0-lilygo_t3s3-factory.bin",
+      "factory_offset": 0,
+      "family": "ESP32-S3 LoRa"
     },
     {
       "id": "xiao_esp32s3_lora",
-      "display_name": "Seeed XIAO ESP32-S3 + Wio-SX1262",
+      "display_name": "ESP32-S3 · Compact LoRa",
       "pio_envs": [
         "xiao_esp32s3_lora"
       ],
@@ -426,7 +1006,7 @@
         "prg_button": 0,
         "status_led": 21
       },
-      "bin": "scannerdeck-radar-v4-multiboard-20261226-005559-xiao_esp32s3_lora.bin",
+      "bin": "scannerdeck-radar-v4.1.0-xiao_esp32s3_lora.bin",
       "display_type_options": [
         "auto",
         "none",
@@ -438,11 +1018,33 @@
         "tft_rgb_800x480"
       ],
       "display_type_default": "auto",
-      "camera_companion_support": true
+      "camera_companion_support": true,
+      "fw_version": "v4.3.1-20261227.3",
+      "flash_parts": [
+        {
+          "file": "scannerdeck-s3-bootloader.bin",
+          "offset": 0
+        },
+        {
+          "file": "scannerdeck-s3-partitions.bin",
+          "offset": 32768
+        },
+        {
+          "file": "boot_app0.bin",
+          "offset": 57344
+        },
+        {
+          "file": "scannerdeck-radar-v4.1.0-xiao_esp32s3_lora.bin",
+          "offset": 65536
+        }
+      ],
+      "factory_bin": "scannerdeck-radar-v4.1.0-xiao_esp32s3_lora-factory.bin",
+      "factory_offset": 0,
+      "family": "ESP32-S3 LoRa"
     },
     {
       "id": "generic_esp32s3",
-      "display_name": "Generic ESP32-S3 DevKit",
+      "display_name": "ESP32-S3 · DevKit · Headless",
       "pio_envs": [
         "generic_esp32s3"
       ],
@@ -504,7 +1106,7 @@
         "status_led": 2
       },
       "mode": "Wi-Fi/BLE hub or sensor node",
-      "bin": "scannerdeck-radar-v4-multiboard-20261226-005559-generic_esp32s3.bin",
+      "bin": "sd-v431-20261228.10-s3-app.bin",
       "display_type_options": [
         "auto",
         "none",
@@ -516,11 +1118,34 @@
         "tft_rgb_800x480"
       ],
       "display_type_default": "auto",
-      "camera_companion_support": true
+      "camera_companion_support": true,
+      "fw_version": "v4.3.1-20261228.10",
+      "flash_parts": [
+        {
+          "file": "scannerdeck-s3-bootloader.bin",
+          "offset": 0
+        },
+        {
+          "file": "scannerdeck-s3-partitions.bin",
+          "offset": 32768
+        },
+        {
+          "file": "boot_app0.bin",
+          "offset": 57344
+        },
+        {
+          "file": "sd-v431-20261228.10-s3-app.bin",
+          "offset": 65536
+        }
+      ],
+      "factory_bin": "sd-v431-20261228.10-s3-factory.bin",
+      "factory_offset": 0,
+      "family": "ESP32-S3 DevKit",
+      "file": "sd-v431-20261228.10-s3-app.bin"
     },
     {
       "id": "lilygo_tdeck",
-      "display_name": "LilyGO T-Deck / T-Deck Plus",
+      "display_name": "ESP32-S3 · Handheld · Keyboard",
       "pio_envs": [
         "lilygo_tdeck"
       ],
@@ -597,13 +1222,13 @@
         "battery": {
           "adc": 4,
           "ctrl": null,
-          "multiplier": 2.0
+          "multiplier": 2
         },
         "prg_button": 0,
         "status_led": null
       },
       "mode": "LoRa node / relay / hub with standalone touch dashboard",
-      "bin": "scannerdeck-radar-v4-touchui-20261226-020048-lilygo_tdeck.bin",
+      "bin": "scannerdeck-radar-v4.1.0-lilygo_tdeck.bin",
       "display_type_options": [
         "auto",
         "none",
@@ -615,11 +1240,33 @@
         "tft_rgb_800x480"
       ],
       "display_type_default": "auto",
-      "camera_companion_support": true
+      "camera_companion_support": true,
+      "fw_version": "v4.3.1-20261227.3",
+      "flash_parts": [
+        {
+          "file": "scannerdeck-s3-bootloader-16mb.bin",
+          "offset": 0
+        },
+        {
+          "file": "scannerdeck-s3-partitions.bin",
+          "offset": 32768
+        },
+        {
+          "file": "boot_app0.bin",
+          "offset": 57344
+        },
+        {
+          "file": "scannerdeck-radar-v4.1.0-lilygo_tdeck.bin",
+          "offset": 65536
+        }
+      ],
+      "factory_bin": "scannerdeck-radar-v4.1.0-lilygo_tdeck-factory.bin",
+      "factory_offset": 0,
+      "family": "ESP32-S3 Handheld"
     },
     {
       "id": "cyd_2432s028",
-      "display_name": "ESP32-2432S028 Cheap Yellow Display (CYD)",
+      "display_name": "ESP32 · Touch LCD 2.8\"",
       "pio_envs": [
         "cyd_2432s028"
       ],
@@ -699,7 +1346,7 @@
         "status_led": null
       },
       "mode": "Wi-Fi/BLE Hub Console with standalone touch dashboard",
-      "bin": "scannerdeck-radar-v4-touchui-20261226-020048-cyd_2432s028.bin",
+      "bin": "scannerdeck-radar-v4.1.0-cyd_2432s028.bin",
       "display_type_options": [
         "auto",
         "none",
@@ -711,11 +1358,33 @@
         "tft_rgb_800x480"
       ],
       "display_type_default": "auto",
-      "camera_companion_support": true
+      "camera_companion_support": true,
+      "fw_version": "v4.3.1-20261227.3",
+      "flash_parts": [
+        {
+          "file": "scannerdeck-esp32-bootloader.bin",
+          "offset": 4096
+        },
+        {
+          "file": "scannerdeck-esp32-hugeapp-partitions.bin",
+          "offset": 32768
+        },
+        {
+          "file": "boot_app0.bin",
+          "offset": 57344
+        },
+        {
+          "file": "scannerdeck-radar-v4.1.0-cyd_2432s028.bin",
+          "offset": 65536
+        }
+      ],
+      "factory_bin": "scannerdeck-radar-v4.1.0-cyd_2432s028-factory.bin",
+      "factory_offset": 0,
+      "family": "ESP32 Touch"
     },
     {
       "id": "waveshare_s3_touch43",
-      "display_name": "Waveshare ESP32-S3 Touch LCD 4.3\"",
+      "display_name": "ESP32-S3 · Touch LCD 4.3\"",
       "pio_envs": [
         "waveshare_s3_touch43"
       ],
@@ -816,7 +1485,7 @@
         "note": "GPIO0 is RGB data D6, so there is no PRG button on this board"
       },
       "mode": "Wi-Fi/BLE Hub Console with standalone touch dashboard",
-      "bin": "scannerdeck-radar-v4-touchui-20261226-020048-waveshare_s3_touch43.bin",
+      "bin": "scannerdeck-radar-v4.1.0-waveshare_s3_touch43.bin",
       "display_type_options": [
         "auto",
         "none",
@@ -828,7 +1497,29 @@
         "tft_rgb_800x480"
       ],
       "display_type_default": "auto",
-      "camera_companion_support": true
+      "camera_companion_support": true,
+      "fw_version": "v4.3.1-20261227.3",
+      "flash_parts": [
+        {
+          "file": "scannerdeck-s3-bootloader-16mb.bin",
+          "offset": 0
+        },
+        {
+          "file": "scannerdeck-s3-partitions.bin",
+          "offset": 32768
+        },
+        {
+          "file": "boot_app0.bin",
+          "offset": 57344
+        },
+        {
+          "file": "scannerdeck-radar-v4.1.0-waveshare_s3_touch43.bin",
+          "offset": 65536
+        }
+      ],
+      "factory_bin": "scannerdeck-radar-v4.1.0-waveshare_s3_touch43-factory.bin",
+      "factory_offset": 0,
+      "family": "ESP32-S3 Touch"
     }
   ],
   "touch_ui": {
@@ -850,7 +1541,7 @@
   "camera_companion": {
     "fields": {
       "cam_url": "string, max 96 chars, default \"\" (e.g. http://192.168.1.180:81 or http://radar-cam.local:81); trailing slash stripped; must start with http:// or https://",
-      "cam_en": "bool, default false. Optional camera power gate on OUT1 (GPIO 38 on Heltec V4) via high-side P-MOSFET. OUT1 is only driven by the camera gate when cam_en is true AND cam_url is non-empty.",
+      "cam_en": "bool, default false. Optional camera power gate on OUT1 (GPIO 38 on the ESP32-S3 LoRa OLED board) via high-side P-MOSFET. OUT1 is only driven by the camera gate when cam_en is true AND cam_url is non-empty.",
       "cam_active_low": "bool, default true (P-MOSFET gate active-low). Set false for an active-high switch."
     },
     "read_only": {
@@ -863,7 +1554,7 @@
   "camera_companions": [
     {
       "id": "xiao_esp32s3_cam",
-      "display_name": "Seeed Studio XIAO ESP32-S3 Sense (camera companion, primary)",
+      "display_name": "ESP32-S3 Sense camera companion (primary)",
       "role": "camera_companion",
       "primary": true,
       "pio_envs": [
@@ -908,11 +1599,33 @@
       },
       "antenna": "U.FL external 2.4 GHz antenna included; route >= 25-30 mm from and 90 degrees orthogonal to the 915 MHz LoRa antenna",
       "power": "5V pin, ~140 mA avg / ~350 mA peak while streaming",
-      "wiring_to_radar_node": "5V (>=1A regulated rail), GND, optional CAM_EN from radar node OUT1 (Heltec V4 GPIO 38) to high-side P-MOSFET gate"
+      "wiring_to_radar_node": "5V (>=1A regulated rail), GND, optional CAM_EN from radar node OUT1 (ESP32-S3 LoRa OLED GPIO 38) to high-side P-MOSFET gate",
+      "bin": "scannerdeck-cam-xiao-esp32s3.bin",
+      "fw_version": "4.1.0",
+      "flash_parts": [
+        {
+          "file": "scannerdeck-s3-bootloader.bin",
+          "offset": 0
+        },
+        {
+          "file": "scannerdeck-s3-partitions.bin",
+          "offset": 32768
+        },
+        {
+          "file": "boot_app0.bin",
+          "offset": 57344
+        },
+        {
+          "file": "scannerdeck-cam-xiao-esp32s3.bin",
+          "offset": 65536
+        }
+      ],
+      "factory_bin": "scannerdeck-cam-xiao-esp32s3-factory.bin",
+      "factory_offset": 0
     },
     {
       "id": "esp32_cam_aithinker",
-      "display_name": "AI-Thinker ESP32-CAM (OV2640, camera companion)",
+      "display_name": "ESP32-CAM (OV2640, camera companion)",
       "role": "camera_companion",
       "primary": false,
       "pio_envs": [
@@ -957,11 +1670,33 @@
       },
       "antenna": "PCB antenna + IPEX (0-ohm select); keep >= 25-30 mm from and orthogonal to the LoRa antenna",
       "power": "5V pin, ~180 mA avg / ~310 mA peak; needs 500 mA-1 A headroom; no USB (flash via FTDI/MB adapter, GPIO0 to GND)",
-      "wiring_to_radar_node": "5V (>=1A regulated rail), GND, optional CAM_EN from radar node OUT1 (Heltec V4 GPIO 38) to high-side P-MOSFET gate"
+      "wiring_to_radar_node": "5V (>=1A regulated rail), GND, optional CAM_EN from radar node OUT1 (ESP32-S3 LoRa OLED GPIO 38) to high-side P-MOSFET gate",
+      "bin": "scannerdeck-cam-aithinker.bin",
+      "fw_version": "4.1.0",
+      "flash_parts": [
+        {
+          "file": "scannerdeck-esp32-bootloader.bin",
+          "offset": 4096
+        },
+        {
+          "file": "scannerdeck-esp32-hugeapp-partitions.bin",
+          "offset": 32768
+        },
+        {
+          "file": "boot_app0.bin",
+          "offset": 57344
+        },
+        {
+          "file": "scannerdeck-cam-aithinker.bin",
+          "offset": 65536
+        }
+      ],
+      "factory_bin": "scannerdeck-cam-aithinker-factory.bin",
+      "factory_offset": 0
     },
     {
       "id": "esp32s3_cam_wroom",
-      "display_name": "Freenove / ESP32-S3-CAM WROOM (camera companion)",
+      "display_name": "ESP32-S3-CAM WROOM (camera companion)",
       "role": "camera_companion",
       "primary": false,
       "pio_envs": [
@@ -1006,7 +1741,38 @@
       },
       "antenna": "PCB antenna; keep >= 25-30 mm from and orthogonal to the LoRa antenna",
       "power": "5V pin, ~150-200 mA avg / ~350 mA peak",
-      "wiring_to_radar_node": "5V (>=1A regulated rail), GND, optional CAM_EN from radar node OUT1 (Heltec V4 GPIO 38) to high-side P-MOSFET gate"
+      "wiring_to_radar_node": "5V (>=1A regulated rail), GND, optional CAM_EN from radar node OUT1 (ESP32-S3 LoRa OLED GPIO 38) to high-side P-MOSFET gate",
+      "bin": "scannerdeck-cam-freenove-esp32s3.bin",
+      "fw_version": "4.1.0",
+      "flash_parts": [
+        {
+          "file": "scannerdeck-s3-bootloader.bin",
+          "offset": 0
+        },
+        {
+          "file": "scannerdeck-s3-partitions.bin",
+          "offset": 32768
+        },
+        {
+          "file": "boot_app0.bin",
+          "offset": 57344
+        },
+        {
+          "file": "scannerdeck-cam-freenove-esp32s3.bin",
+          "offset": 65536
+        }
+      ],
+      "factory_bin": "scannerdeck-cam-freenove-esp32s3-factory.bin",
+      "factory_offset": 0
     }
-  ]
+  ],
+  "firmware_version": "v4.3.1-20261228.10",
+  "unified_version": "v4.3.1-20261228.10",
+  "defaults": {
+    "location_sharing_enabled": false,
+    "location_broadcast_enabled": false,
+    "mesh_propagate_enabled": true,
+    "passive_drone_remote_id": true,
+    "passive_alpr_detection": true
+  }
 }
