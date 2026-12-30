@@ -19,8 +19,8 @@ Unified firmware release for ScannerDeck nodes.
 
 ## Tested boards
 
-- ESP32-S3 LoRa OLED
-- ESP32 DevKit Headless
+- ESP32-S3 LoRa OLED (SX1262, 915 MHz, 16 MB flash, 2 MB PSRAM)
+- ESP32 DevKit Headless (ESP32-D0WD-V3, 4 MB flash)
 
 Only these boards are marked **Tested**.
 
@@ -28,10 +28,10 @@ Only these boards are marked **Tested**.
 
 | File | Use |
 | --- | --- |
-| sd-v4.4.0-20261229.5-s3-factory.bin | ESP32-S3 LoRa nodes, full image for fresh or erased boards. Flash at 0x0. |
-| sd-v4.4.0-20261229.5-s3-app.bin | ESP32-S3 LoRa nodes, app-only update. Flash at 0x10000. |
-| sd-v4.4.0-20261229.5-devkit-factory.bin | ESP32 DevKit nodes, full image for fresh or erased boards. Flash at 0x0. |
-| sd-v4.4.0-20261229.5-devkit-app.bin | ESP32 DevKit nodes, app-only update. Flash at 0x10000. |
+| sd-v4.4.0-20261229.5-s3-factory.bin | ESP32-S3 LoRa OLED (SX1262, 915 MHz, 16 MB flash, 2 MB PSRAM), full image for fresh or erased boards. Flash at 0x0. |
+| sd-v4.4.0-20261229.5-s3-app.bin | ESP32-S3 LoRa OLED (SX1262, 915 MHz, 16 MB flash, 2 MB PSRAM), app-only update. Flash at 0x10000. |
+| sd-v4.4.0-20261229.5-devkit-factory.bin | ESP32 DevKit Headless (ESP32-D0WD-V3, 4 MB flash), full image for fresh or erased boards. Flash at 0x0. |
+| sd-v4.4.0-20261229.5-devkit-app.bin | ESP32 DevKit Headless (ESP32-D0WD-V3, 4 MB flash), app-only update. Flash at 0x10000. |
 | Separate bootloader, partition and boot_app0 files | Parts of the full images, at the offsets listed in board_profiles.json. Most users only need a factory or app image. |
 | SHA256SUMS.txt | SHA-256 checksums for the files above. |
 

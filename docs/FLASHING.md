@@ -24,14 +24,14 @@ pip install esptool
 
 | Board | File | `--chip` | Status |
 | --- | --- | --- | --- |
-| ESP32-S3 LoRa OLED (unified firmware) | `scannerdeck-radar-unified.bin` | `esp32s3` | **Tested** |
-| ESP32 DevKit Headless | `scannerdeck-radar-devkit.bin` | `esp32` | **Tested** |
-| ESP32-S3 Handheld Keyboard | `scannerdeck-radar-lilygo-tdeck.bin` | `esp32s3` | |
-| ESP32-S3 Sense camera companion | `scannerdeck-cam-xiao-esp32s3.bin` | `esp32s3` | |
+| ESP32-S3 LoRa OLED (SX1262, 915 MHz, 16 MB flash, 2 MB PSRAM) — unified firmware | `scannerdeck-radar-unified.bin` | `esp32s3` | **Tested** |
+| ESP32 DevKit Headless (ESP32-D0WD-V3, 4 MB flash) | `scannerdeck-radar-devkit.bin` | `esp32` | **Tested** |
+| ESP32-S3 Handheld Keyboard (SX1262, 16 MB flash, 8 MB PSRAM) | `scannerdeck-radar-lilygo-tdeck.bin` | `esp32s3` | |
+| ESP32-S3 Compact Camera companion | `scannerdeck-cam-xiao-esp32s3.bin` | `esp32s3` | |
 | ESP32-CAM camera companion | `scannerdeck-cam-aithinker.bin` | `esp32` | |
 | ESP32-S3-CAM camera companion | `scannerdeck-cam-freenove-esp32s3.bin` | `esp32s3` | |
 
-Only **ESP32-S3 LoRa OLED** and **ESP32 DevKit Headless** are marked Tested.
+Only **ESP32-S3 LoRa OLED (SX1262, 915 MHz, 16 MB flash, 2 MB PSRAM)** and **ESP32 DevKit Headless (ESP32-D0WD-V3, 4 MB flash)** are marked Tested.
 
 ### Flash offsets
 
