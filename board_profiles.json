@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-26 America/Chicago",
+  "generated": "2026-12-30 America/Chicago",
   "firmware_dir": "/radar/static/firmware",
   "pin_note": "GPIO numbers. GPS rx = ESP32 RX (GPS TX -> ESP32). null = not present.",
   "display_type": {
@@ -102,7 +102,7 @@
           "ctx_v43": 5
         }
       },
-      "bin": "sd-v431-20261228.10-s3-app.bin",
+      "bin": "sd-v4.4.0-20261229.5-s3-app.bin",
       "extra_bins": [
         "scannerdeck-radar-v4-multiboard-20261226-005559-node_a_tx.bin",
         "scannerdeck-radar-v4-multiboard-20261226-005559-node_b_rx.bin"
@@ -119,29 +119,29 @@
       ],
       "display_type_default": "auto",
       "camera_companion_support": true,
-      "fw_version": "v4.3.1-20261228.10",
+      "fw_version": "v4.4.0-20261229.5",
       "family": "ESP32-S3 LoRa",
       "solar_repeater_supported": true,
       "solar_repeater_note": "Solar Repeater preset supported: mesh relay/propagation ON by default, duty-cycle light sleep, battery telemetry, brownout guard, LED stealth. Location sharing OFF by default.",
       "flash_parts": [
         {
-          "file": "scannerdeck-s3-bootloader-16mb.bin",
+          "file": "sd-v4.4.0-20261229.5-s3-bootloader.bin",
           "offset": 0
         },
         {
-          "file": "scannerdeck-s3-partitions.bin",
+          "file": "sd-v4.4.0-20261229.5-s3-partitions.bin",
           "offset": 32768
         },
         {
-          "file": "boot_app0.bin",
+          "file": "sd-v4.4.0-20261229.5-boot_app0.bin",
           "offset": 57344
         },
         {
-          "file": "sd-v431-20261228.10-s3-app.bin",
+          "file": "sd-v4.4.0-20261229.5-s3-app.bin",
           "offset": 65536
         }
       ],
-      "factory_bin": "sd-v431-20261228.10-s3-factory.bin",
+      "factory_bin": "sd-v4.4.0-20261229.5-s3-factory.bin",
       "factory_offset": 0,
       "file": "sd-v431-20261228.10-s3-app.bin",
       "tested": true
@@ -216,7 +216,7 @@
         "prg_button": 0,
         "status_led": 35
       },
-      "bin": "sd-v431-20261228.10-s3-app.bin",
+      "bin": "sd-v4.4.0-20261229.5-s3-app.bin",
       "display_type_options": [
         "auto",
         "none",
@@ -229,64 +229,65 @@
       ],
       "display_type_default": "auto",
       "camera_companion_support": true,
-      "fw_version": "v4.3.1-20261228.10",
+      "fw_version": "v4.4.0-20261229.5",
       "family": "ESP32-S3 LoRa",
       "solar_repeater_supported": true,
       "solar_repeater_note": "Solar Repeater preset supported: mesh relay/propagation ON by default, duty-cycle light sleep, battery telemetry, brownout guard, LED stealth. Location sharing OFF by default.",
       "flash_parts": [
         {
-          "file": "scannerdeck-s3-bootloader.bin",
+          "file": "sd-v4.4.0-20261229.5-s3-bootloader.bin",
           "offset": 0
         },
         {
-          "file": "scannerdeck-s3-partitions.bin",
+          "file": "sd-v4.4.0-20261229.5-s3-partitions.bin",
           "offset": 32768
         },
         {
-          "file": "boot_app0.bin",
+          "file": "sd-v4.4.0-20261229.5-boot_app0.bin",
           "offset": 57344
         },
         {
-          "file": "sd-v431-20261228.10-s3-app.bin",
+          "file": "sd-v4.4.0-20261229.5-s3-app.bin",
           "offset": 65536
         }
       ],
-      "factory_bin": "sd-v431-20261228.10-s3-factory.bin",
+      "factory_bin": "sd-v4.4.0-20261229.5-s3-factory.bin",
       "factory_offset": 0,
-      "file": "sd-v431-20261228.10-s3-app.bin"
+      "file": "sd-v431-20261228.10-s3-app.bin",
+      "tested": false
     },
     {
       "id": "esp32_devkit",
       "display_name": "ESP32 DevKit · Headless",
       "family": "ESP32 DevKit",
       "mcu": "ESP32 (Wi-Fi + BLE)",
-      "fw_version": "v4.3.1-20261228.10",
-      "bin": "sd-v431-20261228.10-devkit-app.bin",
+      "fw_version": "v4.4.0-20261229.5",
+      "bin": "sd-v4.4.0-20261229.5-devkit-app.bin",
       "file": "sd-v431-20261228.10-devkit-app.bin",
-      "factory_bin": "sd-v431-20261228.10-devkit-factory.bin",
+      "factory_bin": "sd-v4.4.0-20261229.5-devkit-factory.bin",
       "notes": "Standard ESP32 DevKit headless node (Wi-Fi + BLE, no LCD required). Pair via 2-minute Adopt Window + BOOT button or USB serial 6-digit code.",
       "firmware": {
-        "version": "v4.3.1-20261228.10",
-        "file": "sd-v431-20261228.10-devkit-app.bin",
-        "bin": "sd-v431-20261228.10-devkit-app.bin",
-        "factory_bin": "sd-v431-20261228.10-devkit-factory.bin"
+        "version": "v4.4.0-20261229.5",
+        "file": "sd-v4.4.0-20261229.5-devkit-app.bin",
+        "bin": "sd-v4.4.0-20261229.5-devkit-app.bin",
+        "factory_bin": "sd-v4.4.0-20261229.5-devkit-factory.bin"
       },
       "chip": "ESP32",
       "flash_parts": [
         {
-          "file": "scannerdeck-esp32-bootloader.bin",
+          "file": "sd-v4.4.0-20261229.5-devkit-bootloader.bin",
           "offset": 4096
         },
         {
-          "file": "scannerdeck-esp32-hugeapp-partitions.bin",
+          "file": "sd-v4.4.0-20261229.5-devkit-partitions.bin",
           "offset": 32768
         },
         {
-          "file": "boot_app0.bin",
+          "file": "sd-v4.4.0-20261229.5-boot_app0.bin",
           "offset": 57344
         },
         {
-          "file": "sd-v431-20261228.10-devkit-app.bin",
+          "file": "sd-v4.4.0-20261229.5-devkit-app.bin",
           "offset": 65536
         }
       ],
@@ -341,7 +342,7 @@
         },
         "display": "none"
       },
-      "bin": "sd-v431-20261228.10-s3-app.bin",
+      "bin": "sd-v4.4.0-20261229.5-s3-app.bin",
       "display_type_options": [
         "auto",
         "none",
@@ -354,32 +355,33 @@
       ],
       "display_type_default": "auto",
       "camera_companion_support": true,
-      "fw_version": "v4.3.1-20261228.10",
+      "fw_version": "v4.4.0-20261229.5",
       "family": "ESP32-S3 LoRa",
       "solar_repeater_supported": true,
       "notes": "Compact ESP32-S3 + SX1262 board without a display. Same LoRa/battery pin map as the V3 family. Good low-cost solar repeater.",
       "solar_repeater_note": "Solar Repeater preset supported: mesh relay/propagation ON by default, duty-cycle light sleep, battery telemetry, brownout guard, LED stealth. Location sharing OFF by default.",
       "flash_parts": [
         {
-          "file": "scannerdeck-s3-bootloader.bin",
+          "file": "sd-v4.4.0-20261229.5-s3-bootloader.bin",
           "offset": 0
         },
         {
-          "file": "scannerdeck-s3-partitions.bin",
+          "file": "sd-v4.4.0-20261229.5-s3-partitions.bin",
           "offset": 32768
         },
         {
-          "file": "boot_app0.bin",
+          "file": "sd-v4.4.0-20261229.5-boot_app0.bin",
           "offset": 57344
         },
         {
-          "file": "sd-v431-20261228.10-s3-app.bin",
+          "file": "sd-v4.4.0-20261229.5-s3-app.bin",
           "offset": 65536
         }
       ],
-      "factory_bin": "sd-v431-20261228.10-s3-factory.bin",
+      "factory_bin": "sd-v4.4.0-20261229.5-s3-factory.bin",
       "factory_offset": 0,
-      "file": "sd-v431-20261228.10-s3-app.bin"
+      "file": "sd-v431-20261228.10-s3-app.bin",
+      "tested": false
     },
     {
       "id": "heltec_wireless_tracker",
@@ -1106,7 +1108,7 @@
         "status_led": 2
       },
       "mode": "Wi-Fi/BLE hub or sensor node",
-      "bin": "sd-v431-20261228.10-s3-app.bin",
+      "bin": "sd-v4.4.0-20261229.5-s3-app.bin",
       "display_type_options": [
         "auto",
         "none",
@@ -1119,29 +1121,30 @@
       ],
       "display_type_default": "auto",
       "camera_companion_support": true,
-      "fw_version": "v4.3.1-20261228.10",
+      "fw_version": "v4.4.0-20261229.5",
       "flash_parts": [
         {
-          "file": "scannerdeck-s3-bootloader.bin",
+          "file": "sd-v4.4.0-20261229.5-s3-bootloader.bin",
           "offset": 0
         },
         {
-          "file": "scannerdeck-s3-partitions.bin",
+          "file": "sd-v4.4.0-20261229.5-s3-partitions.bin",
           "offset": 32768
         },
         {
-          "file": "boot_app0.bin",
+          "file": "sd-v4.4.0-20261229.5-boot_app0.bin",
           "offset": 57344
         },
         {
-          "file": "sd-v431-20261228.10-s3-app.bin",
+          "file": "sd-v4.4.0-20261229.5-s3-app.bin",
           "offset": 65536
         }
       ],
-      "factory_bin": "sd-v431-20261228.10-s3-factory.bin",
+      "factory_bin": "sd-v4.4.0-20261229.5-s3-factory.bin",
       "factory_offset": 0,
       "family": "ESP32-S3 DevKit",
-      "file": "sd-v431-20261228.10-s3-app.bin"
+      "file": "sd-v431-20261228.10-s3-app.bin",
+      "tested": false
     },
     {
       "id": "lilygo_tdeck",
@@ -1532,7 +1535,7 @@
     "tabs": [
       "Home (live readings, alerts, link)",
       "Nodes (heard nodes + last heard)",
-      "Detected (BLE/RF devices + Flipper/Spam badge)",
+      "Detected (BLE/RF devices + suspicious/spam badge)",
       "Control (role cycle, BLE Discoverable/Passive/Off, stealth, screen lock)"
     ],
     "screen_lock": "taps ignored while locked; hold 1.5 s anywhere to unlock",
@@ -1540,7 +1543,7 @@
   },
   "camera_companion": {
     "fields": {
-      "cam_url": "string, max 96 chars, default \"\" (e.g. http://192.168.1.180:81 or http://radar-cam.local:81); trailing slash stripped; must start with http:// or https://",
+      "cam_url": "string, max 96 chars, default \"\" (e.g. http://camera-ip:81 or http://radar-cam.local:81); trailing slash stripped; must start with http:// or https://",
       "cam_en": "bool, default false. Optional camera power gate on OUT1 (GPIO 38 on the ESP32-S3 LoRa OLED board) via high-side P-MOSFET. OUT1 is only driven by the camera gate when cam_en is true AND cam_url is non-empty.",
       "cam_active_low": "bool, default true (P-MOSFET gate active-low). Set false for an active-high switch."
     },
@@ -1766,13 +1769,20 @@
       "factory_offset": 0
     }
   ],
-  "firmware_version": "v4.3.1-20261228.10",
-  "unified_version": "v4.3.1-20261228.10",
+  "firmware_version": "v4.4.0-20261229.5",
+  "unified_version": "v4.4.0-20261229.5",
   "defaults": {
     "location_sharing_enabled": false,
     "location_broadcast_enabled": false,
     "mesh_propagate_enabled": true,
     "passive_drone_remote_id": true,
     "passive_alpr_detection": true
+  },
+  "release_features": {
+    "lora_links": "Boards in All Mesh search enabled carriers and answer with a carrier they can use. Boards report remaining airtime.",
+    "routing": "A live direct LAN or ESP-NOW route replaces a relayed or LoRa route.",
+    "repeater_sharing": "A board in repeater role shares what it recently heard with linked boards. Sending through it requires an enabled public handoff.",
+    "visibility": "Announcing a board on other radio networks is off by default.",
+    "devkit_updates": "DevKit boards with two app slots support Wi-Fi updates. DevKit boards on v4.3.1-20261228.10 or earlier need a one-time full USB install."
   }
 }

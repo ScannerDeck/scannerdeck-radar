@@ -8,13 +8,14 @@ Documentation, board profiles, pre-built firmware, and a signed Android companio
 - Community: <https://scannerdeck.com/community>
 - Request a board or sensor: <https://scannerdeck.com/radar/request-device>
 
-Current firmware: **v4.3.1-20261228.10**. Download the factory and app images for this version from the [latest release](https://github.com/ScannerDeck/scannerdeck-radar/releases/latest).
+Current firmware: **v4.4.0-20261229.5**. Download the factory and app images for this version from the [latest release](https://github.com/ScannerDeck/scannerdeck-radar/releases/latest).
 
 ## What's in this repository
 
 | Path | Contents |
 | --- | --- |
 | [`board_profiles.json`](board_profiles.json) | Supported boards, PlatformIO environment names, pin maps, display/GPS details, camera companion profiles |
+| [`docs/RELEASE-v4.4.0-20261229.5.md`](docs/RELEASE-v4.4.0-20261229.5.md) | Changes and known issues in this release |
 | [`docs/FLASHING.md`](docs/FLASHING.md) | How to flash pre-built firmware with the Web Flasher or `esptool` |
 | [`docs/CAMERA-COMPANION-WIRING.md`](docs/CAMERA-COMPANION-WIRING.md) | Camera companion wiring, power gate, and endpoints |
 | [`docs/ANDROID.md`](docs/ANDROID.md) | How to sideload the signed Android companion APK |
@@ -70,7 +71,7 @@ Only **ESP32-S3 LoRa OLED** and **ESP32 DevKit Headless** are marked Tested. Oth
 | ESP32-CAM camera companion | `firmware/scannerdeck-cam-aithinker.bin` |
 | ESP32-S3-CAM camera companion | `firmware/scannerdeck-cam-freenove-esp32s3.bin` |
 
-The files in `firmware/` are app images (flash at `0x10000`). Only the ESP32-S3 LoRa OLED and ESP32 DevKit Headless files are on v4.3.1-20261228.10; the others are earlier builds. Factory images for fresh or erased boards (flash at `0x0`, which clears saved settings) are on the [latest release](https://github.com/ScannerDeck/scannerdeck-radar/releases/latest). ESP32 DevKit Headless updates are USB-only for now.
+The files in `firmware/` are app images (flash at `0x10000`). Only the ESP32-S3 LoRa OLED and ESP32 DevKit Headless files are on v4.4.0-20261229.5; the others are earlier builds. Factory images for fresh or erased boards (flash at `0x0`, which clears saved settings) are on the [latest release](https://github.com/ScannerDeck/scannerdeck-radar/releases/latest). The ESP32 DevKit partition layout changed after **v4.3.1-20261228.10**. Boards still on that version or earlier need a one-time full install over USB; erase the board first and set it up again. DevKit boards already running a later build with two app slots support Wi-Fi updates through the board's local web page.
 
 Other radar board profiles are listed in [`board_profiles.json`](board_profiles.json) and can be flashed from the [Web Flasher](https://flasher.scannerdeck.com/).
 
@@ -78,7 +79,7 @@ Other radar board profiles are listed in [`board_profiles.json`](board_profiles.
 
 - **HLK-LD2450** (24 GHz, multi-target X/Y tracking) — primary sensor
 - **HLK-LD2412** and **HLK-LD2410 / LD2410C** (24 GHz presence)
-- **HLK-LD2415H**, **OPS243-C**, and **DFRobot C4001** (recognized by boot-time auto-detect)
+- **HLK-LD2415H**, **OPS243-C**, and **C4001** (recognized by boot-time auto-detect)
 - PIR, beam-break, and dry-contact inputs (AUX1–AUX4)
 
 ## Flashing
