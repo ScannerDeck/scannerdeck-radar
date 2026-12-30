@@ -39,37 +39,37 @@ The firmware source code is not included in this repository.
 
 | Board | Firmware environment | Chip | LoRa | Display | Status |
 | --- | --- | --- | --- | --- | --- |
-| ESP32-S3 LoRa OLED | `radar_unified` | ESP32-S3R2 | SX1262 + FEM | 0.96" OLED 128x64 | **Tested** |
-| ESP32 DevKit Headless | `esp32_devkit` | ESP32 | none | none | **Tested** |
-| ESP32-S3 LoRa OLED (V3 pinout) | `heltec_v3` | ESP32-S3 | SX1262 | 0.96" OLED 128x64 | |
+| ESP32-S3 LoRa OLED (SX1262, 915 MHz, 16 MB flash, 2 MB PSRAM) | `radar_unified` | ESP32-S3R2 | SX1262 + FEM | 0.96" OLED 128x64 | **Tested** |
+| ESP32 DevKit Headless (ESP32-D0WD-V3, 4 MB flash) | `esp32_devkit` | ESP32-D0WD-V3 (v3.1) | none | none | **Tested** |
+| ESP32-S3 LoRa OLED (V3 pinout, SX1262) | `heltec_v3` | ESP32-S3 | SX1262 | 0.96" OLED 128x64 | |
 | ESP32-S3 LoRa GPS OLED | `lilygo_tbeam_supreme` | ESP32-S3 | SX1262 | SH1106 OLED 128x64, built-in GPS | |
-| ESP32-S3 LoRa OLED (4 MB) | `lilygo_t3s3` | ESP32-S3 | SX1262 | OLED 128x64 | |
-| ESP32-S3 Compact LoRa | `xiao_esp32s3_lora` | ESP32-S3 | SX1262 | none | |
+| ESP32-S3 LoRa OLED (SX1262, 4 MB flash) | `lilygo_t3s3` | ESP32-S3 | SX1262 | OLED 128x64 | |
+| ESP32-S3 Compact LoRa Headless (SX1262) | `xiao_esp32s3_lora` | ESP32-S3 | SX1262 | none | |
 | ESP32-S3 DevKit Headless | `generic_esp32s3` | ESP32-S3 | optional external SX1262 | none | |
-| ESP32-S3 Handheld Keyboard | `lilygo_tdeck` | ESP32-S3 | SX1262 | 320x240 touch TFT | |
-| ESP32 Touch LCD 2.8" | `cyd_2432s028` | ESP32 | optional external SX1262 | 320x240 touch TFT | |
-| ESP32-S3 Touch LCD 4.3" | `waveshare_s3_touch43` | ESP32-S3 | optional external SX1262 | 800x480 RGB touch LCD | |
+| ESP32-S3 Handheld Keyboard (SX1262, 16 MB flash, 8 MB PSRAM) | `lilygo_tdeck` | ESP32-S3 | SX1262 | 320x240 touch TFT | |
+| ESP32 Touch LCD 2.8" (4 MB flash) | `cyd_2432s028` | ESP32 | optional external SX1262 | 320x240 touch TFT | |
+| ESP32-S3 Touch LCD 4.3" (16 MB flash, 8 MB PSRAM) | `waveshare_s3_touch43` | ESP32-S3 | optional external SX1262 | 800x480 RGB touch LCD | |
 
-Only **ESP32-S3 LoRa OLED** and **ESP32 DevKit Headless** are marked Tested. Other boards are supported by the firmware but have not been physically tested.
+Only **ESP32-S3 LoRa OLED (SX1262, 915 MHz, 16 MB flash, 2 MB PSRAM)** and **ESP32 DevKit Headless (ESP32-D0WD-V3, 4 MB flash)** are marked Tested. Other boards are supported by the firmware but have not been physically tested.
 
 ## Supported camera companion boards
 
 | Board | Firmware environment |
 | --- | --- |
-| ESP32-S3 Sense camera companion (primary) | `xiao_esp32s3_cam` |
+| ESP32-S3 Compact Camera companion (primary) | `xiao_esp32s3_cam` |
 | ESP32-CAM camera companion | `esp32_cam_aithinker` |
-| ESP32-S3-CAM camera companion | `esp32s3_cam_wroom` |
+| ESP32-S3-CAM WROOM (camera companion) | `esp32s3_cam_wroom` |
 
 ## Pre-built firmware files
 
 | Board | File |
 | --- | --- |
-| ESP32-S3 LoRa OLED (unified firmware, default profile) | `firmware/scannerdeck-radar-unified.bin` |
-| ESP32 DevKit Headless | `firmware/scannerdeck-radar-devkit.bin` |
-| ESP32-S3 Handheld Keyboard | `firmware/scannerdeck-radar-lilygo-tdeck.bin` |
-| ESP32-S3 Sense camera companion | `firmware/scannerdeck-cam-xiao-esp32s3.bin` |
+| ESP32-S3 LoRa OLED (SX1262, 915 MHz, 16 MB flash, 2 MB PSRAM) — unified firmware, default profile | `firmware/scannerdeck-radar-unified.bin` |
+| ESP32 DevKit Headless (ESP32-D0WD-V3, 4 MB flash) | `firmware/scannerdeck-radar-devkit.bin` |
+| ESP32-S3 Handheld Keyboard (SX1262, 16 MB flash, 8 MB PSRAM) | `firmware/scannerdeck-radar-lilygo-tdeck.bin` |
+| ESP32-S3 Compact Camera companion | `firmware/scannerdeck-cam-xiao-esp32s3.bin` |
 | ESP32-CAM camera companion | `firmware/scannerdeck-cam-aithinker.bin` |
-| ESP32-S3-CAM camera companion | `firmware/scannerdeck-cam-freenove-esp32s3.bin` |
+| ESP32-S3-CAM WROOM (camera companion) | `firmware/scannerdeck-cam-freenove-esp32s3.bin` |
 
 The files in `firmware/` are app images (flash at `0x10000`). Only the ESP32-S3 LoRa OLED and ESP32 DevKit Headless files are on v4.4.0-20261229.5; the others are earlier builds. Factory images for fresh or erased boards (flash at `0x0`, which clears saved settings) are on the [latest release](https://github.com/ScannerDeck/scannerdeck-radar/releases/latest). The ESP32 DevKit partition layout changed after **v4.3.1-20261228.10**. Boards still on that version or earlier need a one-time full install over USB; erase the board first and set it up again. DevKit boards already running a later build with two app slots support Wi-Fi updates through the board's local web page.
 

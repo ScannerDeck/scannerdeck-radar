@@ -26,14 +26,14 @@
   "boards": [
     {
       "id": "heltec_v4",
-      "display_name": "ESP32-S3 · LoRa · OLED (Rev 4)",
+      "display_name": "ESP32-S3 LoRa OLED (SX1262, 915 MHz, 16 MB flash, 2 MB PSRAM)",
       "pio_envs": [
         "radar_unified",
         "node_a_tx",
         "node_b_rx"
       ],
       "build_flag": "(default)",
-      "chip": "ESP32-S3R2",
+      "chip": "ESP32-S3R2 (16 MB flash, 2 MB PSRAM)",
       "lora": "SX1262 + FEM (GC1109 V4.2 / KCT8103L V4.3)",
       "has_lora": true,
       "oled": "SSD1315/SSD1306 128x64 I2C (built-in)",
@@ -148,7 +148,7 @@
     },
     {
       "id": "heltec_v3",
-      "display_name": "ESP32-S3 · LoRa · OLED",
+      "display_name": "ESP32-S3 LoRa OLED (V3 pinout, SX1262)",
       "pio_envs": [
         "heltec_v3"
       ],
@@ -258,9 +258,9 @@
     },
     {
       "id": "esp32_devkit",
-      "display_name": "ESP32 DevKit · Headless",
+      "display_name": "ESP32 DevKit Headless (ESP32-D0WD-V3, 4 MB flash)",
       "family": "ESP32 DevKit",
-      "mcu": "ESP32 (Wi-Fi + BLE)",
+      "mcu": "ESP32-D0WD-V3 (Wi-Fi + BLE)",
       "fw_version": "v4.4.0-20261229.5",
       "bin": "sd-v4.4.0-20261229.5-devkit-app.bin",
       "file": "sd-v431-20261228.10-devkit-app.bin",
@@ -272,7 +272,7 @@
         "bin": "sd-v4.4.0-20261229.5-devkit-app.bin",
         "factory_bin": "sd-v4.4.0-20261229.5-devkit-factory.bin"
       },
-      "chip": "ESP32",
+      "chip": "ESP32 (ESP32-D0WD-V3 revision v3.1, 4 MB flash, no PSRAM)",
       "flash_parts": [
         {
           "file": "sd-v4.4.0-20261229.5-devkit-bootloader.bin",
@@ -295,7 +295,7 @@
     },
     {
       "id": "heltec_wsl_v3",
-      "display_name": "ESP32-S3 · LoRa · Headless",
+      "display_name": "ESP32-S3 LoRa Headless (V3 pinout, SX1262)",
       "pio_envs": [
         "heltec_wsl_v3"
       ],
@@ -358,7 +358,7 @@
       "fw_version": "v4.4.0-20261229.5",
       "family": "ESP32-S3 LoRa",
       "solar_repeater_supported": true,
-      "notes": "Compact ESP32-S3 + SX1262 board without a display. Same LoRa/battery pin map as the V3 family. Good low-cost solar repeater.",
+      "notes": "Compact ESP32-S3 + SX1262 board without a display. Same LoRa/battery pin map as the V3-pinout ESP32-S3 LoRa OLED board. Good low-cost solar repeater.",
       "solar_repeater_note": "Solar Repeater preset supported: mesh relay/propagation ON by default, duty-cycle light sleep, battery telemetry, brownout guard, LED stealth. Location sharing OFF by default.",
       "flash_parts": [
         {
@@ -385,7 +385,7 @@
     },
     {
       "id": "heltec_wireless_tracker",
-      "display_name": "ESP32-S3 · LoRa · GPS · TFT",
+      "display_name": "ESP32-S3 LoRa GPS TFT",
       "pio_envs": [
         "heltec_wireless_tracker"
       ],
@@ -473,7 +473,7 @@
     },
     {
       "id": "heltec_vm_e213",
-      "display_name": "ESP32-S3 · LoRa · E-Ink 2.13\"",
+      "display_name": "ESP32-S3 LoRa E-Ink 2.13\"",
       "pio_envs": [
         "heltec_vm_e213"
       ],
@@ -561,7 +561,7 @@
     },
     {
       "id": "heltec_vm_e290",
-      "display_name": "ESP32-S3 · LoRa · E-Ink 2.9\"",
+      "display_name": "ESP32-S3 LoRa E-Ink 2.9\"",
       "pio_envs": [
         "heltec_vm_e290"
       ],
@@ -649,7 +649,7 @@
     },
     {
       "id": "heltec_vm_t190",
-      "display_name": "ESP32-S3 · LoRa · TFT 1.9\"",
+      "display_name": "ESP32-S3 LoRa TFT 1.9\"",
       "pio_envs": [
         "heltec_vm_t190"
       ],
@@ -737,7 +737,7 @@
     },
     {
       "id": "lilygo_tbeam_supreme",
-      "display_name": "ESP32-S3 · LoRa · GPS · OLED",
+      "display_name": "ESP32-S3 LoRa GPS OLED",
       "pio_envs": [
         "lilygo_tbeam_supreme"
       ],
@@ -844,7 +844,7 @@
     },
     {
       "id": "lilygo_t3s3",
-      "display_name": "ESP32-S3 · LoRa · OLED (4MB)",
+      "display_name": "ESP32-S3 LoRa OLED (SX1262, 4 MB flash)",
       "pio_envs": [
         "lilygo_t3s3"
       ],
@@ -945,13 +945,13 @@
     },
     {
       "id": "xiao_esp32s3_lora",
-      "display_name": "ESP32-S3 · Compact LoRa",
+      "display_name": "ESP32-S3 Compact LoRa Headless (SX1262)",
       "pio_envs": [
         "xiao_esp32s3_lora"
       ],
       "build_flag": "-DBOARD_XIAO_ESP32S3_LORA=1",
       "chip": "ESP32-S3",
-      "lora": "Wio-SX1262",
+      "lora": "SX1262",
       "has_lora": true,
       "oled": null,
       "has_oled": false,
@@ -1046,7 +1046,7 @@
     },
     {
       "id": "generic_esp32s3",
-      "display_name": "ESP32-S3 · DevKit · Headless",
+      "display_name": "ESP32-S3 DevKit Headless",
       "pio_envs": [
         "generic_esp32s3"
       ],
@@ -1148,7 +1148,7 @@
     },
     {
       "id": "lilygo_tdeck",
-      "display_name": "ESP32-S3 · Handheld · Keyboard",
+      "display_name": "ESP32-S3 Handheld Keyboard (SX1262, 16 MB flash, 8 MB PSRAM)",
       "pio_envs": [
         "lilygo_tdeck"
       ],
@@ -1164,7 +1164,7 @@
       "default_display": "tft_st7789_320x240",
       "gps": {
         "builtin": false,
-        "uart": "UART2 (T-Deck Plus built-in GPS or optional external)",
+        "uart": "UART2 (built-in GPS on some versions or optional external)",
         "rx": 44,
         "tx": 43,
         "pps": null,
@@ -1269,7 +1269,7 @@
     },
     {
       "id": "cyd_2432s028",
-      "display_name": "ESP32 · Touch LCD 2.8\"",
+      "display_name": "ESP32 Touch LCD 2.8\" (4 MB flash)",
       "pio_envs": [
         "cyd_2432s028"
       ],
@@ -1387,7 +1387,7 @@
     },
     {
       "id": "waveshare_s3_touch43",
-      "display_name": "ESP32-S3 · Touch LCD 4.3\"",
+      "display_name": "ESP32-S3 Touch LCD 4.3\" (16 MB flash, 8 MB PSRAM)",
       "pio_envs": [
         "waveshare_s3_touch43"
       ],
@@ -1557,7 +1557,7 @@
   "camera_companions": [
     {
       "id": "xiao_esp32s3_cam",
-      "display_name": "ESP32-S3 Sense camera companion (primary)",
+      "display_name": "ESP32-S3 Compact Camera companion (primary)",
       "role": "camera_companion",
       "primary": true,
       "pio_envs": [
