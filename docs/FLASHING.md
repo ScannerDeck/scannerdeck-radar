@@ -1,6 +1,6 @@
 # Flashing ScannerDeck Radar Firmware
 
-Current firmware: **v4.3.1-20261228.10**.
+Current firmware: **v4.4.0-20261229.5**.
 
 - Latest release (factory and app images): <https://github.com/ScannerDeck/scannerdeck-radar/releases/latest>
 - Web Flasher: <https://flasher.scannerdeck.com/>
@@ -36,11 +36,11 @@ Only **ESP32-S3 LoRa OLED** and **ESP32 DevKit Headless** are marked Tested.
 ### Flash offsets
 
 - **Factory images** (fresh or erased boards) include the bootloader, partition table, and `boot_app0`. Flash them at offset `0x0`. This clears the board's saved settings and pairing.
-- **App images** (updates) contain only the application. Flash them at offset `0x10000`. The `.bin` files in `firmware/` are app images. Only `scannerdeck-radar-unified.bin` and `scannerdeck-radar-devkit.bin` are on v4.3.1-20261228.10; the other files are earlier builds.
+- **App images** (updates) contain only the application. Flash them at offset `0x10000`. The `.bin` files in `firmware/` are app images. Only `scannerdeck-radar-unified.bin` and `scannerdeck-radar-devkit.bin` are on v4.4.0-20261229.5; the other files are earlier builds.
 
-Factory images for v4.3.1-20261228.10 are on the [latest release](https://github.com/ScannerDeck/scannerdeck-radar/releases/latest).
+Factory images for v4.4.0-20261229.5 are on the [latest release](https://github.com/ScannerDeck/scannerdeck-radar/releases/latest).
 
-ESP32 DevKit Headless updates are **USB-only** for now.
+The ESP32 DevKit partition layout changed after **v4.3.1-20261228.10**. Boards still on that version or earlier need a one-time full install over USB; erase the board first and set it up again. DevKit boards already running a later build with two app slots support Wi-Fi updates through the board's local web page.
 
 Find the serial port (`/dev/ttyACM0` or `/dev/ttyUSB0` on Linux, `COM5` on Windows), then write the image for your board. Replace `<firmware>.bin` with the file for your board and `<chip>` with `esp32s3` (ESP32-S3 boards) or `esp32` (ESP32 DevKit Headless, ESP32-CAM, ESP32 Touch LCD 2.8"):
 
