@@ -1,0 +1,75 @@
+name: Bug report
+description: Report a problem with ScannerDeck firmware or flashing
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **WARNING: This report is public. Do not paste Wi-Fi passwords, pair codes, claim codes, or keys. Redact them before submitting.**
+  - type: dropdown
+    id: board-model
+    attributes:
+      label: Board model
+      description: Select the generic board type you are using.
+      options:
+        - ESP32-S3 LoRa OLED
+        - ESP32 DevKit Headless
+        - Other ESP32-S3
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: firmware-version
+    attributes:
+      label: Firmware version
+      description: Enter the full firmware version installed on the board.
+      placeholder: v4.4.0-20261229.5
+    validations:
+      required: true
+  - type: dropdown
+    id: flash-method
+    attributes:
+      label: How was the firmware flashed?
+      options:
+        - Web flasher
+        - OTA update
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Describe the problem you observed.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+      description: Describe the behavior you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: List the steps needed to reproduce the problem.
+      placeholder: |
+        1. ...
+        2. ...
+        3. ...
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: |
+        **Before pasting your serial log: do not paste Wi-Fi passwords, pair codes, claim codes, or keys. Redact them, and remove any other personal information.**
+  - type: textarea
+    id: serial-log
+    attributes:
+      label: Serial log
+      description: Paste the serial output from when the problem occurred. Before submitting, redact all Wi-Fi passwords, pair codes, claim codes, and keys.
+      render: shell
+    validations:
+      required: true
